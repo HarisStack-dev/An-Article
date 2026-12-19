@@ -1,0 +1,6 @@
+{
+  "name": "Engineering Monograph Reader",
+  "description": "Interactive single-file technical monograph and engineering whitepaper reader for Java Full-Stack, Event-Driven Cloud, and Global Readiness Architecture.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

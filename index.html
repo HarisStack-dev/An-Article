@@ -1,0 +1,2093 @@
+<!doctype html>
+<html lang="en" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Engineering Monograph Reader — Java Full-Stack, Event-Driven Cloud &amp; Global Readiness</title>
+    <meta
+      name="description"
+      content="The Unified Java Full-Stack, Event-Driven Cloud, and Global Readiness Architecture for Early Campus Placements (5th–6th Semester Intern + FTE)."
+    />
+    <meta property="og:title" content="The Unified Java Full-Stack, Event-Driven Cloud, and Global Readiness Architecture" />
+    <meta
+      property="og:description"
+      content="Interactive Technical Monograph &amp; Engineering Whitepaper Reader covering Java 21, Spring Boot, Apache Kafka, Cloud &amp; DevOps, and German CEFR A1–B1 readiness."
+    />
+    <meta property="og:type" content="article" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#0B0F19" />
+
+    <!-- Prevent theme & font-size flash on initial paint -->
+    <script>
+      (function () {
+        try {
+          var savedTheme = localStorage.getItem('monograph-theme');
+          if (savedTheme === 'light') {
+            document.documentElement.classList.remove('dark');
+            document.querySelector('meta[name="theme-color"]').setAttribute('content', '#FFFFFF');
+          } else {
+            document.documentElement.classList.add('dark');
+          }
+          var savedSize = localStorage.getItem('monograph-font-size');
+          if (savedSize === 'sm' || savedSize === 'md' || savedSize === 'lg') {
+            document.documentElement.setAttribute('data-font-size', savedSize);
+          }
+        } catch (e) {
+          document.documentElement.classList.add('dark');
+        }
+      })();
+    </script>
+
+    <!-- Google Fonts: Inter (body), Plus Jakarta Sans (headings), JetBrains Mono (technical labels & code) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Tailwind CSS via CDN (Zero-build GitHub Pages deployment) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        darkMode: 'class',
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+              heading: ['Plus Jakarta Sans', 'Inter', 'system-ui', 'sans-serif'],
+              mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+            },
+            colors: {
+              ink: {
+                bg: '#0B0F19',
+                surface: '#111827',
+                border: '#1E293B',
+                text: '#F8FAFC',
+                muted: '#94A3B8',
+                accent: '#38BDF8',
+              },
+            },
+          },
+        },
+      };
+    </script>
+
+    <style>
+      :root {
+        --reader-font-size: 16px;
+        --reader-line-height: 1.75;
+        --surface-bg: #ffffff;
+        --surface-card: #f8fafc;
+        --surface-code: #f1f5f9;
+        --border-hairline: #e2e8f0;
+        --text-primary: #0f172a;
+        --text-body: #334155;
+        --text-muted: #64748b;
+        --accent: #0284c7;
+        --accent-hover: #0369a1;
+        --accent-soft: rgba(2, 132, 199, 0.1);
+        --mark-bg: rgba(250, 204, 21, 0.45);
+        --mark-active-bg: rgba(2, 132, 199, 0.25);
+        --header-h: 56px;
+      }
+
+      html.dark {
+        --surface-bg: #0b0f19;
+        --surface-card: #111827;
+        --surface-code: #0f172a;
+        --border-hairline: rgba(148, 163, 184, 0.16);
+        --text-primary: #f8fafc;
+        --text-body: #cbd5e1;
+        --text-muted: #94a3b8;
+        --accent: #38bdf8;
+        --accent-hover: #7dd3fc;
+        --accent-soft: rgba(56, 189, 248, 0.12);
+        --mark-bg: rgba(56, 189, 248, 0.24);
+        --mark-active-bg: rgba(56, 189, 248, 0.52);
+      }
+
+      html[data-font-size='sm'] {
+        --reader-font-size: 14.75px;
+        --reader-line-height: 1.7;
+      }
+      html[data-font-size='md'] {
+        --reader-font-size: 16px;
+        --reader-line-height: 1.75;
+      }
+      html[data-font-size='lg'] {
+        --reader-font-size: 18px;
+        --reader-line-height: 1.8;
+      }
+
+      html {
+        scroll-behavior: smooth;
+        background-color: var(--surface-bg);
+        color: var(--text-primary);
+      }
+
+      body {
+        font-family: 'Inter', system-ui, -apple-system, sans-serif;
+        background-color: var(--surface-bg);
+        color: var(--text-primary);
+        transition: background-color 180ms ease, color 180ms ease;
+        -webkit-font-smoothing: antialiased;
+        text-rendering: optimizeLegibility;
+        overflow-x: hidden;
+      }
+
+      html.dark body {
+        letter-spacing: 0.004em;
+      }
+
+      /* Reading Progress Bar (compositor-only scaleX) */
+      #reading-progress {
+        transform: scaleX(0);
+        transform-origin: left center;
+        will-change: transform;
+        background-color: var(--accent);
+      }
+
+      /* Typography for the Monograph Prose */
+      .monograph-prose {
+        font-size: var(--reader-font-size);
+        line-height: var(--reader-line-height);
+        color: var(--text-body);
+      }
+
+      .monograph-prose section {
+        scroll-margin-top: calc(var(--header-h) + 28px);
+      }
+
+      .monograph-prose h2,
+      .monograph-prose h3,
+      .monograph-prose h4 {
+        font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
+        color: var(--text-primary);
+        scroll-margin-top: calc(var(--header-h) + 28px);
+        text-wrap: balance;
+      }
+
+      .monograph-prose h2 {
+        font-size: clamp(1.45rem, 2.2vw, 1.85rem);
+        font-weight: 700;
+        letter-spacing: -0.025em;
+        line-height: 1.25;
+        margin-top: 0.35rem;
+        margin-bottom: 1.15rem;
+      }
+
+      .monograph-prose h3 {
+        font-size: clamp(1.125rem, 1.5vw, 1.28rem);
+        font-weight: 600;
+        letter-spacing: -0.015em;
+        line-height: 1.35;
+        margin-top: 2.25rem;
+        margin-bottom: 0.85rem;
+      }
+
+      .monograph-prose p {
+        margin-bottom: 1.25rem;
+        max-width: 72ch;
+      }
+
+      .monograph-prose ul,
+      .monograph-prose ol {
+        margin: 1rem 0 1.4rem 1.25rem;
+        max-width: 70ch;
+      }
+
+      .monograph-prose ul {
+        list-style-type: disc;
+      }
+
+      .monograph-prose ol {
+        list-style-type: decimal;
+      }
+
+      .monograph-prose li {
+        margin-bottom: 0.5rem;
+        padding-left: 0.25rem;
+      }
+
+      .monograph-prose strong {
+        color: var(--text-primary);
+        font-weight: 600;
+      }
+
+      .monograph-prose a {
+        color: var(--accent);
+        text-decoration: underline;
+        text-underline-offset: 3px;
+        text-decoration-color: rgba(56, 189, 248, 0.4);
+        transition: color 160ms ease, text-decoration-color 160ms ease;
+      }
+
+      .monograph-prose a:hover {
+        color: var(--accent-hover);
+        text-decoration-color: currentColor;
+      }
+
+      .monograph-prose code:not(pre code) {
+        font-family: 'JetBrains Mono', ui-monospace, monospace;
+        font-size: 0.86em;
+        background-color: var(--surface-code);
+        color: var(--text-primary);
+        border: 1px solid var(--border-hairline);
+        border-radius: 5px;
+        padding: 0.12em 0.38em;
+      }
+
+      /* Responsive Editorial Tables */
+      .table-wrap {
+        width: 100%;
+        overflow-x: auto;
+        margin: 1.75rem 0;
+        border: 1px solid var(--border-hairline);
+        border-radius: 10px;
+        background-color: var(--surface-card);
+      }
+
+      .monograph-prose table {
+        width: 100%;
+        min-width: 560px;
+        border-collapse: collapse;
+        font-size: 0.875rem;
+        line-height: 1.5;
+        font-variant-numeric: tabular-nums;
+      }
+
+      .monograph-prose thead th {
+        text-align: left;
+        font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+        font-weight: 600;
+        font-size: 0.78rem;
+        letter-spacing: 0.03em;
+        color: var(--text-muted);
+        padding: 0.8rem 1rem;
+        border-bottom: 1px solid var(--border-hairline);
+        white-space: nowrap;
+      }
+
+      .monograph-prose tbody td {
+        padding: 0.8rem 1rem;
+        border-bottom: 1px solid var(--border-hairline);
+        color: var(--text-body);
+        vertical-align: top;
+      }
+
+      .monograph-prose tbody tr:last-child td {
+        border-bottom: 0;
+      }
+
+      .monograph-prose tbody tr:hover td {
+        background-color: var(--accent-soft);
+      }
+
+      /* Callout Box — subtle surface + 1px hairline border (no thick left stripe) */
+      .callout {
+        margin: 1.75rem 0;
+        padding: 1.25rem 1.4rem;
+        border-radius: 10px;
+        border: 1px solid var(--border-hairline);
+        background-color: var(--surface-card);
+        max-width: 72ch;
+      }
+
+      .callout-label {
+        font-family: 'JetBrains Mono', ui-monospace, monospace;
+        font-size: 0.72rem;
+        font-weight: 600;
+        letter-spacing: 0.06em;
+        color: var(--accent);
+        margin-bottom: 0.45rem;
+      }
+
+      .callout p:last-child {
+        margin-bottom: 0;
+      }
+
+      /* Pull-Quote — top & bottom hairlines, editorial breath */
+      .pull-quote {
+        margin: 2.25rem 0;
+        padding: 1.5rem 0;
+        border-top: 1px solid var(--border-hairline);
+        border-bottom: 1px solid var(--border-hairline);
+        max-width: 70ch;
+      }
+
+      .pull-quote p {
+        font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+        font-size: clamp(1.1rem, 1.8vw, 1.35rem);
+        font-weight: 500;
+        line-height: 1.5;
+        letter-spacing: -0.015em;
+        color: var(--text-primary);
+        margin-bottom: 0.6rem;
+      }
+
+      .pull-quote cite {
+        display: block;
+        font-style: normal;
+        font-family: 'JetBrains Mono', ui-monospace, monospace;
+        font-size: 0.75rem;
+        color: var(--text-muted);
+      }
+
+      /* Code Block */
+      .code-block {
+        margin: 1.75rem 0;
+        border: 1px solid var(--border-hairline);
+        border-radius: 10px;
+        overflow: hidden;
+        background-color: var(--surface-code);
+        max-width: 72ch;
+      }
+
+      .code-block-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0.5rem 0.9rem;
+        border-bottom: 1px solid var(--border-hairline);
+        background-color: var(--surface-card);
+        font-family: 'JetBrains Mono', ui-monospace, monospace;
+        font-size: 0.74rem;
+        color: var(--text-muted);
+      }
+
+      .code-block pre {
+        margin: 0;
+        padding: 1rem 1.1rem;
+        overflow-x: auto;
+        font-family: 'JetBrains Mono', ui-monospace, monospace;
+        font-size: 0.8125rem;
+        line-height: 1.6;
+        color: var(--text-primary);
+      }
+
+      /* Heading Anchor Link */
+      .heading-anchor-wrap {
+        display: inline-flex;
+        align-items: baseline;
+        gap: 0.45rem;
+      }
+
+      .heading-anchor-btn {
+        opacity: 0;
+        color: var(--text-muted);
+        transition: opacity 150ms ease, color 150ms ease;
+        font-family: 'JetBrains Mono', ui-monospace, monospace;
+        font-size: 0.78em;
+        font-weight: 500;
+        background: none;
+        border: 0;
+        padding: 0 2px;
+        cursor: pointer;
+      }
+
+      h2:hover .heading-anchor-btn,
+      h3:hover .heading-anchor-btn,
+      .heading-anchor-btn:focus-visible {
+        opacity: 1;
+        color: var(--accent);
+      }
+
+      /* Live Search Highlight */
+      mark.search-hit {
+        background-color: var(--mark-bg);
+        color: inherit;
+        border-radius: 3px;
+        padding: 0 2px;
+      }
+
+      mark.search-hit.is-current {
+        background-color: var(--mark-active-bg);
+        outline: 1px solid var(--accent);
+      }
+
+      /* Sidebar Custom Scrollbar */
+      .toc-scroll {
+        scrollbar-width: thin;
+        scrollbar-color: var(--border-hairline) transparent;
+      }
+
+      .toc-scroll::-webkit-scrollbar {
+        width: 5px;
+      }
+
+      .toc-scroll::-webkit-scrollbar-thumb {
+        background-color: var(--border-hairline);
+        border-radius: 999px;
+      }
+
+      /* Deterministic Active States (zero flicker) */
+      .font-size-btn.is-active {
+        background-color: var(--surface-bg);
+        color: var(--text-primary);
+        box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+      }
+
+      .toc-link.is-active {
+        background-color: var(--accent-soft);
+        color: var(--accent);
+        font-weight: 600;
+      }
+
+      .jump-pill.is-active {
+        border-color: var(--accent);
+        background-color: var(--accent-soft);
+        color: var(--accent);
+      }
+
+      /* Focus Ring Accessibility */
+      :focus-visible {
+        outline: 2px solid var(--accent);
+        outline-offset: 2px;
+      }
+
+      /* Reduced Motion Respect */
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+        }
+        *,
+        *::before,
+        *::after {
+          transition-duration: 0.01ms !important;
+          animation-duration: 0.01ms !important;
+        }
+      }
+    </style>
+  </head>
+
+  <body class="bg-white dark:bg-[#0B0F19] text-slate-900 dark:text-[#F8FAFC] min-h-screen">
+    <!-- Fixed 3px Top Reading Progress Bar -->
+    <div
+      aria-hidden="true"
+      class="fixed top-0 left-0 right-0 h-[3px] z-50 bg-transparent pointer-events-none"
+    >
+      <div id="reading-progress" class="h-full w-full"></div>
+    </div>
+
+    <!-- Sticky Header (56px compact — well under 15% mobile height cap) -->
+    <header
+      class="sticky top-0 z-40 h-14 border-b border-slate-200 dark:border-slate-800/80 bg-white/90 dark:bg-[#0B0F19]/90 backdrop-blur-md"
+    >
+      <div class="max-w-[1440px] mx-auto h-full px-3 sm:px-6 lg:px-8 flex items-center justify-between gap-2 sm:gap-8">
+        <!-- Zone 1: Mobile Menu Toggle + Wordmark -->
+        <div class="flex items-center gap-2 sm:gap-3 min-w-0">
+          <button
+            id="mobile-toc-open"
+            type="button"
+            aria-label="Open table of contents"
+            aria-controls="mobile-drawer"
+            aria-expanded="false"
+            class="lg:hidden inline-flex items-center justify-center w-8 h-8 sm:w-9 sm:h-9 rounded-lg border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800/70 transition-colors shrink-0"
+          >
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+              <line x1="3" y1="6" x2="21" y2="6"></line>
+              <line x1="3" y1="12" x2="15" y2="12"></line>
+              <line x1="3" y1="18" x2="19" y2="18"></line>
+            </svg>
+          </button>
+
+          <a
+            href="#top"
+            class="font-heading text-[13px] sm:text-base font-bold tracking-tight text-slate-900 dark:text-[#F8FAFC] whitespace-nowrap truncate"
+          >
+            Engineering Monograph
+          </a>
+        </div>
+
+        <!-- Zone 2: Minimal Reader Controls (Font Size + Theme Toggle) -->
+        <div class="flex items-center gap-1.5 sm:gap-3 shrink-0">
+          <!-- Font Size Adjuster -->
+          <div
+            role="group"
+            aria-label="Adjust reading font size"
+            class="hidden sm:inline-flex items-center p-0.5 rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-[#111827]"
+          >
+            <button
+              type="button"
+              data-font-btn="sm"
+              aria-label="Smaller text"
+              aria-pressed="false"
+              class="font-size-btn px-2.5 py-1 text-xs font-medium rounded-md transition-colors whitespace-nowrap shrink-0 text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white"
+            >
+              A-
+            </button>
+            <button
+              type="button"
+              data-font-btn="md"
+              aria-label="Default text size"
+              aria-pressed="true"
+              class="font-size-btn px-2.5 py-1 text-xs font-medium rounded-md transition-colors whitespace-nowrap shrink-0"
+            >
+              A
+            </button>
+            <button
+              type="button"
+              data-font-btn="lg"
+              aria-label="Larger text"
+              aria-pressed="false"
+              class="font-size-btn px-2.5 py-1 text-xs font-medium rounded-md transition-colors whitespace-nowrap shrink-0 text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white"
+            >
+              A+
+            </button>
+          </div>
+
+          <!-- Theme Toggle -->
+          <button
+            id="theme-toggle"
+            type="button"
+            aria-label="Switch to light mode"
+            aria-pressed="true"
+            class="inline-flex items-center justify-center gap-1.5 h-8 w-8 sm:w-auto sm:h-9 sm:px-3 rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-[#111827] text-xs font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors whitespace-nowrap shrink-0"
+          >
+            <!-- Sun Icon (shown in Dark mode to switch to Light) -->
+            <svg id="icon-sun" class="w-3.5 h-3.5 sm:w-4 sm:h-4 hidden dark:block text-sky-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="4"></circle>
+              <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+            </svg>
+            <!-- Moon Icon (shown in Light mode to switch to Dark) -->
+            <svg id="icon-moon" class="w-3.5 h-3.5 sm:w-4 sm:h-4 block dark:hidden text-slate-700" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+            </svg>
+            <span id="theme-toggle-label" class="hidden sm:inline">Light</span>
+          </button>
+
+          <!-- Zone 3: Single Primary Action (Compact on mobile so header fits comfortably) -->
+          <a
+            href="https://harisstack-dev.github.io/HARIS-Portfolio/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-1 sm:gap-1.5 h-8 px-2.5 sm:h-9 sm:px-3.5 rounded-lg bg-slate-900 dark:bg-sky-500 text-white dark:text-[#0B0F19] text-[11px] sm:text-xs font-semibold hover:bg-slate-800 dark:hover:bg-sky-400 transition-colors whitespace-nowrap shrink-0"
+          >
+            <span>Portfolio</span>
+            <svg class="w-3 h-3 sm:w-[13px] sm:h-[13px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M7 17 17 7"></path>
+              <path d="M7 7h10v10"></path>
+            </svg>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <!-- Mobile Slide-Over TOC Drawer -->
+    <div id="mobile-drawer" class="fixed inset-0 z-50 lg:hidden hidden" aria-modal="true" role="dialog" aria-label="Table of contents">
+      <div id="mobile-drawer-backdrop" class="absolute inset-0 bg-slate-950/60 backdrop-blur-[2px]"></div>
+      <aside class="relative w-[min(86vw,340px)] h-full bg-white dark:bg-[#0B0F19] border-r border-slate-200 dark:border-slate-800 flex flex-col">
+        <div class="h-14 px-4 flex items-center justify-between border-b border-slate-200 dark:border-slate-800 shrink-0">
+          <span class="font-heading text-sm font-semibold text-slate-900 dark:text-slate-100">Contents</span>
+          <button
+            id="mobile-toc-close"
+            type="button"
+            aria-label="Close table of contents"
+            class="inline-flex items-center justify-center w-9 h-9 rounded-lg text-slate-500 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
+          >
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+
+        <!-- Mobile Font Size Controls -->
+        <div class="px-4 py-3 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
+          <span class="text-xs font-medium text-slate-500 dark:text-slate-400">Text size</span>
+          <div role="group" aria-label="Adjust reading font size" class="inline-flex items-center p-0.5 rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-[#111827]">
+            <button type="button" data-font-btn="sm" class="font-size-btn px-2.5 py-1 text-xs font-medium rounded-md transition-colors">A-</button>
+            <button type="button" data-font-btn="md" class="font-size-btn px-2.5 py-1 text-xs font-medium rounded-md transition-colors">A</button>
+            <button type="button" data-font-btn="lg" class="font-size-btn px-2.5 py-1 text-xs font-medium rounded-md transition-colors">A+</button>
+          </div>
+        </div>
+
+        <!-- Mobile Search -->
+        <div class="p-4 border-b border-slate-200 dark:border-slate-800 shrink-0">
+          <div class="relative">
+            <svg class="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            <input
+              id="toc-search-mobile"
+              type="search"
+              placeholder="Search sections or keywords..."
+              autocomplete="off"
+              class="toc-search-input w-full h-9 pl-9 pr-8 text-xs rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-[#111827] text-slate-900 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:border-sky-500 focus:outline-none"
+            />
+            <button
+              type="button"
+              data-clear-search
+              aria-label="Clear search"
+              class="hidden absolute right-2 top-1/2 -translate-y-1/2 w-5 h-5 items-center justify-center rounded text-slate-400 hover:text-slate-700 dark:hover:text-white"
+            >
+              ×
+            </button>
+          </div>
+          <div class="search-meta mt-2 text-[11px] font-mono text-slate-500 dark:text-slate-400 hidden items-center justify-between gap-2">
+            <span class="search-count tabular-nums">0 matches</span>
+            <div class="inline-flex items-center gap-1">
+              <button type="button" data-search-prev class="px-1.5 py-0.5 rounded border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800">Prev</button>
+              <button type="button" data-search-next class="px-1.5 py-0.5 rounded border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800">Next</button>
+            </div>
+          </div>
+        </div>
+
+        <nav id="toc-nav-mobile" aria-label="Mobile table of contents" class="toc-scroll flex-1 overflow-y-auto px-3 py-4 space-y-1"></nav>
+      </aside>
+    </div>
+
+    <!-- Main Reader Layout -->
+    <div id="top" class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="lg:grid lg:grid-cols-[290px_minmax(0,1fr)] lg:gap-12 xl:gap-16">
+        <!-- Sticky Left Sidebar (Desktop) -->
+        <aside
+          aria-label="Monograph navigation"
+          class="hidden lg:flex lg:flex-col sticky top-14 h-[calc(100vh-56px)] pt-8 pb-6 border-r border-slate-200/80 dark:border-slate-800/70 pr-6"
+        >
+          <!-- Sidebar Search Input -->
+          <div class="mb-5 shrink-0">
+            <label for="toc-search-desktop" class="block font-heading text-xs font-semibold text-slate-900 dark:text-slate-200 mb-2">
+              Search Monograph
+            </label>
+            <div class="relative">
+              <svg class="w-3.5 h-3.5 absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                <circle cx="11" cy="11" r="8"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+              </svg>
+              <input
+                id="toc-search-desktop"
+                type="search"
+                placeholder="Filter headings or text..."
+                autocomplete="off"
+                class="toc-search-input w-full h-9 pl-8 pr-7 text-xs rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-[#111827] text-slate-900 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:border-sky-500 focus:outline-none transition-colors"
+              />
+              <button
+                type="button"
+                data-clear-search
+                aria-label="Clear search"
+                class="hidden absolute right-2 top-1/2 -translate-y-1/2 w-5 h-5 items-center justify-center rounded text-slate-400 hover:text-slate-700 dark:hover:text-white"
+              >
+                ×
+              </button>
+            </div>
+
+            <!-- Live Match Status & Stepper -->
+            <div class="search-meta mt-2 text-[11px] font-mono text-slate-500 dark:text-slate-400 hidden items-center justify-between gap-2">
+              <span class="search-count tabular-nums">0 matches</span>
+              <div class="inline-flex items-center gap-1">
+                <button type="button" data-search-prev class="px-1.5 py-0.5 rounded border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">Prev</button>
+                <button type="button" data-search-next class="px-1.5 py-0.5 rounded border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">Next</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="flex items-center justify-between mb-2 shrink-0">
+            <span class="font-mono text-[11px] font-medium tracking-wider text-slate-500 dark:text-slate-400">
+              On this page
+            </span>
+            <span id="reading-percent-label" class="font-mono text-[11px] tabular-nums text-slate-500 dark:text-slate-400">
+              0%
+            </span>
+          </div>
+
+          <!-- Dynamically Generated Nested Table of Contents -->
+          <nav id="toc-nav-desktop" aria-label="Table of contents" class="toc-scroll flex-1 overflow-y-auto -mr-2 pr-2 space-y-0.5"></nav>
+
+          <!-- Compact Sidebar Footer -->
+          <div class="pt-4 mt-4 border-t border-slate-200/80 dark:border-slate-800/70 shrink-0 text-xs text-slate-500 dark:text-slate-400">
+            <div id="sidebar-stats" class="font-mono text-[11px] tabular-nums">Calculating length...</div>
+          </div>
+        </aside>
+
+        <!-- Right Reading Column -->
+        <main class="min-w-0 py-10 sm:py-12 lg:py-14">
+          <!-- Article Header Hero Section -->
+          <header class="pb-10 border-b border-slate-200 dark:border-slate-800/80 max-w-[78ch]">
+            <p class="font-mono text-xs font-medium text-sky-600 dark:text-sky-400 mb-4 tracking-wide">
+              Technical Monograph &amp; Engineering Whitepaper · Edition 2026
+            </p>
+
+            <h1
+              class="font-heading text-3xl sm:text-4xl lg:text-[2.6rem] font-extrabold tracking-tight text-slate-900 dark:text-[#F8FAFC] leading-[1.14]"
+              style="text-wrap: balance;"
+            >
+              The Unified Java Full-Stack, Event-Driven Cloud, and Global Readiness Architecture for Early Campus Placements (5th–6th Semester Intern + FTE)
+            </h1>
+
+            <!-- Clean Unboxed Metadata Line (Zero-Pill Discipline) -->
+            <div class="mt-6 flex flex-wrap items-center gap-x-2.5 gap-y-1.5 font-mono text-xs text-slate-600 dark:text-slate-400">
+              <span>8.0–8.5 CGPA Baseline</span>
+              <span aria-hidden="true" class="text-slate-300 dark:text-slate-700">·</span>
+              <span>Java &amp; Spring Boot</span>
+              <span aria-hidden="true" class="text-slate-300 dark:text-slate-700">·</span>
+              <span>Apache Kafka</span>
+              <span aria-hidden="true" class="text-slate-300 dark:text-slate-700">·</span>
+              <span>NPTEL Cloud &amp; DevOps</span>
+              <span aria-hidden="true" class="text-slate-300 dark:text-slate-700">·</span>
+              <span>German CEFR A1–B1</span>
+            </div>
+
+            <!-- Auto-Calculated Reading Time + Actions Row -->
+            <div class="mt-7 flex flex-wrap items-center justify-between gap-4">
+              <div
+                id="reading-time-badge"
+                class="font-mono text-xs tabular-nums text-slate-700 dark:text-slate-300"
+              >
+                Calculating reading time...
+              </div>
+
+              <div class="flex flex-wrap items-center gap-2 sm:gap-3">
+                <a
+                  href="https://www.linkedin.com/in/haris-s-514553430/overlay/1796004349460/single-media-viewer/?profileId=ACoAAG0A6CAB75DOxm58LQAVdIQ76DNJ-Ew371k&amp;lipi=urn%3Ali%3Apage%3Ad_flagship3_profile_view_base%3BQDKNu7lZQq2Srjo84lcSaw%3D%3D"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-flex items-center gap-1.5 h-9 px-3.5 rounded-lg border border-sky-500/40 dark:border-sky-400/40 bg-sky-50 dark:bg-sky-500/10 text-xs font-medium text-sky-700 dark:text-sky-300 hover:border-sky-500 dark:hover:border-sky-400 hover:bg-sky-100 dark:hover:bg-sky-500/20 transition-colors whitespace-nowrap shrink-0"
+                >
+                  <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                    <polyline points="14 2 14 8 20 8"></polyline>
+                    <line x1="16" y1="13" x2="8" y2="13"></line>
+                    <line x1="16" y1="17" x2="8" y2="17"></line>
+                  </svg>
+                  <span>View Resume</span>
+                </a>
+
+                <button
+                  id="copy-link-btn"
+                  type="button"
+                  class="inline-flex items-center gap-1.5 h-9 px-3.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-[#111827] text-xs font-medium text-slate-700 dark:text-slate-200 hover:border-sky-500 dark:hover:border-sky-400 hover:text-sky-700 dark:hover:text-sky-300 transition-colors whitespace-nowrap shrink-0"
+                >
+                  <svg id="copy-link-icon" class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path>
+                    <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path>
+                  </svg>
+                  <span id="copy-link-label">Copy Link</span>
+                </button>
+
+                <a
+                  href="https://harisstack-dev.github.io/HARIS-Portfolio/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-flex items-center gap-1.5 h-9 px-3.5 rounded-lg border border-transparent text-xs font-medium text-slate-600 dark:text-slate-400 hover:text-sky-600 dark:hover:text-sky-400 transition-colors whitespace-nowrap shrink-0"
+                >
+                  <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="19" y1="12" x2="5" y2="12"></line>
+                    <polyline points="12 19 5 12 12 5"></polyline>
+                  </svg>
+                  <span>Back to Portfolio</span>
+                </a>
+              </div>
+            </div>
+          </header>
+
+          <!-- Part / Chapter Quick-Jump Interactive Controls -->
+          <nav
+            aria-label="Jump to monograph part"
+            class="mt-8 mb-12 flex items-center gap-1.5 overflow-x-auto pb-2 max-w-[78ch]"
+          >
+            <button
+              type="button"
+              data-jump-target="abstract"
+              class="jump-pill px-3 py-1.5 rounded-md text-xs font-medium whitespace-nowrap shrink-0 border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-[#111827] text-slate-700 dark:text-slate-300 hover:border-sky-500/60 hover:text-sky-700 dark:hover:text-sky-300 transition-colors"
+            >
+              Abstract
+            </button>
+            <button
+              type="button"
+              data-jump-target="part-1"
+              class="jump-pill px-3 py-1.5 rounded-md text-xs font-medium whitespace-nowrap shrink-0 border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-[#111827] text-slate-700 dark:text-slate-300 hover:border-sky-500/60 hover:text-sky-700 dark:hover:text-sky-300 transition-colors"
+            >
+              Part 1
+            </button>
+            <button
+              type="button"
+              data-jump-target="part-2"
+              class="jump-pill px-3 py-1.5 rounded-md text-xs font-medium whitespace-nowrap shrink-0 border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-[#111827] text-slate-700 dark:text-slate-300 hover:border-sky-500/60 hover:text-sky-700 dark:hover:text-sky-300 transition-colors"
+            >
+              Part 2
+            </button>
+            <button
+              type="button"
+              data-jump-target="part-3"
+              class="jump-pill px-3 py-1.5 rounded-md text-xs font-medium whitespace-nowrap shrink-0 border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-[#111827] text-slate-700 dark:text-slate-300 hover:border-sky-500/60 hover:text-sky-700 dark:hover:text-sky-300 transition-colors"
+            >
+              Part 3
+            </button>
+            <button
+              type="button"
+              data-jump-target="part-4"
+              class="jump-pill px-3 py-1.5 rounded-md text-xs font-medium whitespace-nowrap shrink-0 border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-[#111827] text-slate-700 dark:text-slate-300 hover:border-sky-500/60 hover:text-sky-700 dark:hover:text-sky-300 transition-colors"
+            >
+              Part 4
+            </button>
+            <button
+              type="button"
+              data-jump-target="part-5"
+              class="jump-pill px-3 py-1.5 rounded-md text-xs font-medium whitespace-nowrap shrink-0 border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-[#111827] text-slate-700 dark:text-slate-300 hover:border-sky-500/60 hover:text-sky-700 dark:hover:text-sky-300 transition-colors"
+            >
+              Part 5
+            </button>
+            <button
+              type="button"
+              data-jump-target="part-6"
+              class="jump-pill px-3 py-1.5 rounded-md text-xs font-medium whitespace-nowrap shrink-0 border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-[#111827] text-slate-700 dark:text-slate-300 hover:border-sky-500/60 hover:text-sky-700 dark:hover:text-sky-300 transition-colors"
+            >
+              Part 6
+            </button>
+          </nav>
+
+          <!-- =================================================================
+               MONOGRAPH ARTICLE CONTENT
+               Replace sample text inside each marked comment block with your
+               complete 20,500-word manuscript. TOC, word count, reading time,
+               and live search automatically recalculate from this container.
+               ================================================================= -->
+          <article id="monograph-content" class="monograph-prose space-y-16">
+
+<!-- ABSTRACT -->
+<section id="abstract" data-part="abstract">
+  <div class="font-mono text-xs text-slate-500 dark:text-slate-400 mb-1">Overview</div>
+  <div class="callout my-8"><div class="callout-label">Document Specification</div><dl class="mt-2">
+  <div class="py-2 border-b border-slate-200/70 dark:border-slate-800/70 last:border-b-0 sm:grid sm:grid-cols-[230px_1fr] sm:gap-4 text-sm"><dt class="font-mono text-xs text-slate-500 dark:text-slate-400 mb-0.5 sm:mb-0">Document Classification</dt><dd class="text-slate-800 dark:text-slate-200 leading-relaxed">Comprehensive Engineering Career Strategy &amp; Distributed System Architecture Monograph</dd></div>
+  <div class="py-2 border-b border-slate-200/70 dark:border-slate-800/70 last:border-b-0 sm:grid sm:grid-cols-[230px_1fr] sm:gap-4 text-sm"><dt class="font-mono text-xs text-slate-500 dark:text-slate-400 mb-0.5 sm:mb-0">Target Recruitment Window</dt><dd class="text-slate-800 dark:text-slate-200 leading-relaxed">5th and 6th Semester Early Campus Drives (Internship + Full-Time Employment Conversion)</dd></div>
+  <div class="py-2 border-b border-slate-200/70 dark:border-slate-800/70 last:border-b-0 sm:grid sm:grid-cols-[230px_1fr] sm:gap-4 text-sm"><dt class="font-mono text-xs text-slate-500 dark:text-slate-400 mb-0.5 sm:mb-0">Academic Standing Target</dt><dd class="text-slate-800 dark:text-slate-200 leading-relaxed">8.0 – 8.5 CGPA Strategic Equilibrium</dd></div>
+  <div class="py-2 border-b border-slate-200/70 dark:border-slate-800/70 last:border-b-0 sm:grid sm:grid-cols-[230px_1fr] sm:gap-4 text-sm"><dt class="font-mono text-xs text-slate-500 dark:text-slate-400 mb-0.5 sm:mb-0">Primary Engineering Ecosystem</dt><dd class="text-slate-800 dark:text-slate-200 leading-relaxed">Pure Java (SE/EE), Spring Boot, Relational Data Modeling, Stateless JWT Security, Apache Kafka Event Streaming, Redis In-Memory Caching, Docker Containerization, GitHub Actions CI/CD, Production Observability (Actuator, Prometheus, Grafana), and Automated Quality Assurance (JUnit 5, Postman)</dd></div>
+  <div class="py-2 border-b border-slate-200/70 dark:border-slate-800/70 last:border-b-0 sm:grid sm:grid-cols-[230px_1fr] sm:gap-4 text-sm"><dt class="font-mono text-xs text-slate-500 dark:text-slate-400 mb-0.5 sm:mb-0">Foundational Theoretical Credential</dt><dd class="text-slate-800 dark:text-slate-200 leading-relaxed">3-Month NPTEL Cloud Computing Certification</dd></div>
+  <div class="py-2 border-b border-slate-200/70 dark:border-slate-800/70 last:border-b-0 sm:grid sm:grid-cols-[230px_1fr] sm:gap-4 text-sm"><dt class="font-mono text-xs text-slate-500 dark:text-slate-400 mb-0.5 sm:mb-0">Global Expansion Differentiator</dt><dd class="text-slate-800 dark:text-slate-200 leading-relaxed">German Language Acquisition (CEFR A1 through B1) for European and DACH Market Alignment</dd></div>
+</dl></div>
+
+  <div class="callout my-8"><div class="callout-label">Master Table of Contents (Complete 6-Part Monograph)</div><ul>
+  <li><strong>Part 1:</strong> Abstract, Section 1 (The Economics of Early 5th/6th Semester Intern + FTE Drives &amp; The 8.0–8.5 CGPA Equilibrium), and Section 2 (Pure Java Ecosystem Mastery, Algorithmic Pattern Theory, and Concurrency Fundamentals).</li>
+  <li><strong>Part 2:</strong> Section 3 (Deep Architectural Analysis of the Three-Stage Progressive Full-Stack Project Pipeline — Foundation Academic Portal, Smart Cold-Chain FEFO Supply-Chain Platform, and B2B API Rate-Limiter &amp; Webhook Gateway).</li>
+  <li><strong>Part 3:</strong> Section 4 (Event-Driven Architecture with Apache Kafka — Topics, Partitions, Consumer Groups, Asynchronous Decoupling, and Dead-Letter Fault Tolerance).</li>
+  <li><strong>Part 4:</strong> Section 5 (Operationalizing NPTEL Cloud Computing Theory — Virtualization vs. Docker Containerization, GitHub Actions CI/CD Pipelines, Redis In-Memory Caching, and Production Observability via Actuator, Prometheus, and Grafana).</li>
+  <li><strong>Part 5:</strong> Section 6 (Automated Quality Assurance &amp; SDET Practices) and Section 7 (The Unified Four-Role Career Matrix Across Product Giants, Cloud Consultancies, and Enterprise IT Leaders).</li>
+  <li><strong>Part 6:</strong> Section 8 (The Global Readiness Advantage — German Language Acquisition for Zoho, Kaar Technologies, and DACH Enterprise Expansion) and Section 9 (The Master Daily Execution Schedule, Behavioral STAR Preparation, and Concluding Synthesis).</li>
+</ul></div>
+
+  <h2>Abstract</h2>
+  <p>Undergraduate engineering students preparing for software engineering campus placements frequently fall victim to strategic fragmentation. Confronted with an overwhelming volume of online tutorials, peer pressure, and rapidly shifting industry buzzwords, many candidates attempt to acquire surface-level familiarity across multiple programming languages, artificial intelligence frameworks, data science toolkits, and disconnected certifications. In rigorous technical recruitment pipelines—spanning high-bar product engineering firms such as Amazon and Zoho, specialized cloud-native consultancies such as Presidio, and global enterprise technology leaders such as Kaar Technologies, Cognizant, Infosys, TCS, Wipro, and HCLTech—this breadth-first approach consistently underperforms. Interviewers evaluate deep architectural reasoning, clean algorithmic execution under time constraints, and genuine ownership of production-grade software rather than superficial keyword density on a resume.</p>
+<p>This monograph establishes a cohesive, depth-first engineering and career architecture specifically calibrated for early campus placement drives occurring in the 5th and 6th semesters (Internship + Full-Time Employment conversion). By securing an academic eligibility baseline of 8.0 to 8.5 CGPA, committing exclusively to Java as a unified algorithmic and enterprise backend language, and deliberately excluding unrelated distractions such as Python, Artificial Intelligence, Deep Learning, or non-technical sales tracks, a candidate achieves compounding technical mastery.</p>
+<p>The technical core of this blueprint rests upon a three-stage progressive full-stack project pipeline: beginning with a Role-Based School Student Mark Entry Portal to solidify layered architecture and stateless security, advancing to a Smart Cold-Chain &amp; FEFO (First-Expired, First-Out) Inventory Tracker to master relational transactions and decoupled telemetry pipelines, and culminating in an Automated API Rate-Limiter &amp; Webhook Delivery Gateway to demonstrate thread-safe traffic shaping and fault-tolerant messaging. To elevate these builds into true cloud-native distributed systems, the architecture integrates Apache Kafka for asynchronous event streaming and Production Observability (Spring Boot Actuator, Prometheus, and Grafana) alongside Redis in-memory caching, Docker containerization, GitHub Actions CI/CD pipelines, and JUnit/Postman automated testing—directly operationalizing theoretical principles from a three-month NPTEL Cloud Computing certification.</p>
+<p>Through this unified stack, a single preparation track unlocks eligibility across four high-impact engineering roles: Java Full-Stack/Backend Developer, Cloud-Native/DevOps Engineer, SDET/Automation QA Engineer, and Enterprise Application Developer. Finally, pairing technical depth with structured German language acquisition (CEFR A1–B1) positions the candidate for international client engagements and European market expansion across leading software enterprises.</p>
+
+</section>
+
+<!-- PART 1: SECTIONS 1 & 2 -->
+<section id="part-1" data-part="part-1" class="pt-12 border-t border-slate-200 dark:border-slate-800/80">
+  <div class="font-mono text-xs text-sky-600 dark:text-sky-400 mb-1">Part 1 · Strategic Foundations</div>
+  <h2>1. Strategic Foundations: Early Placement Dynamics, Academic Equilibrium, and the Depth-First Imperative</h2>
+  <h3>1.1 The Structural Shift Toward 5th and 6th Semester Recruitment (Intern + FTE)</h3>
+<p>Over the past decade, campus recruitment across premier engineering institutions has undergone a profound structural transformation. Historically, corporate talent acquisition concentrated almost exclusively in the 7th and 8th semesters of the undergraduate degree. Today, however, top-tier product engineering organizations, cloud-native consultancies, and high-growth software enterprises initiate recruitment significantly earlier—during the 5th and 6th semesters—through structured Internship plus Full-Time Employment (Intern + FTE) hiring pipelines.</p>
+<p>Understanding the corporate logic behind the Intern + FTE model reveals why targeting this window is the highest-leverage career move an undergraduate can make:</p>
+<ol>
+  <li><strong>De-Risking Technical Talent Acquisition:</strong> Traditional final-year interviews rely on compressed evaluation windows—typically two or three 45-minute technical rounds—to predict how a student will perform over a multi-year engineering career. By hiring third-year students for a two-to-six-month internship in the 5th or 6th semester, engineering managers evaluate real-world code quality, debugging resilience, version-control hygiene, architectural curiosity, and team communication inside live production repositories before extending a Pre-Placement Full-Time Offer (PPO).</li>
+  <li><strong>Insulation From Final-Year Placement Volatility:</strong> Securing an Intern + FTE conversion offer in the 5th or 6th semester insulates the student from macroeconomic hiring fluctuations, seasonal budget freezes, and intense final-year competition. The student enters their final year with verified industry experience and career security already locked in.</li>
+  <li><strong>Compounding Engineering Maturity:</strong> Working inside an enterprise software team during the pre-final year exposes the candidate to pull-request code reviews, staging environments, continuous integration pipelines, and agile sprint workflows—accelerating technical maturity far beyond what classroom lectures alone can provide.</li>
+  <li><strong>Unmatched Leverage for Subsequent Opportunities:</strong> Even if an intern later chooses to interview for specialized product roles, holding an early engineering internship anchors every technical and behavioral interview discussion in verifiable production experience rather than purely academic exercises.</li>
+</ol>
+<p>However, targeting 5th and 6th semester drives imposes a strict operational constraint: preparation cannot be postponed until the third year. Because screening assessments begin roughly halfway through the undergraduate curriculum, the candidate must arrive at the 5th semester with an already fluent primary programming language, practiced algorithmic pattern recognition, and completed, deployed full-stack systems.</p>
+<h3>1.2 Academic Eligibility Engineering: The 8.0 to 8.5 CGPA Strategic Equilibrium</h3>
+<p>Campus recruitment functions as a multi-stage elimination funnel, and academic standing serves as the very first automated filter. When hundreds or thousands of students apply for a limited number of early Intern + FTE slots, corporate recruitment portals apply hard Cumulative Grade Point Average (CGPA) cutoffs—frequently set at 7.5 or 8.0—before any human recruiter reviews a resume or any candidate receives an online coding link.</p>
+<p>Establishing and maintaining an 8.0 to 8.5 CGPA represents an optimal strategic equilibrium between academic eligibility and practical engineering bandwidth:</p>
+<ul>
+  <li><strong>Clearing Every Corporate Threshold:</strong> An 8.0 to 8.5 CGPA comfortably satisfies the academic criteria of virtually every product firm, specialized cloud partner, and global IT enterprise without placing the candidate on a fragile borderline.</li>
+  <li><strong>Avoiding the Diminishing-Returns Trap:</strong> In traditional university examination systems, pushing a CGPA from 8.3 to 9.6 often demands disproportionate hours spent memorizing rote theoretical definitions and peripheral non-core coursework. Those extra hours yield near-zero marginal value in software engineering interviews, where interviewers never ask whether a candidate scored 8.4 or 9.4 once the cutoff is cleared.</li>
+  <li><strong>Protecting Daily Engineering Hours:</strong> By maintaining consistent semester discipline to hold an 8.0–8.5 baseline, the candidate preserves two to three uninterrupted hours every single day for high-leverage practical engineering: LeetCode algorithmic problem solving, Spring Boot backend architecture, Apache Kafka event streaming, Docker deployment, and German language study.</li>
+</ul>
+<h3>1.3 The Fallacy of Multi-Language Breadth vs. Single-Ecosystem Mastery</h3>
+<p>One of the most pervasive misconceptions among undergraduate computer science students is that resume competitiveness scales linearly with the number of programming languages and buzzwords listed in the skills section. Students routinely attempt to learn C in their first semester, Python in their second, Java in their third, JavaScript frameworks in their fourth, and Machine Learning or Data Science libraries in their fifth. The predictable outcome of this breadth-first scatter is shallow competence across every tool and true architectural mastery in none.</p>
+<p>In rigorous technical interviews, shallow breadth acts as a severe liability:</p>
+<ol>
+  <li><strong>The Resume Accountability Principle:</strong> Every skill printed on a resume is an explicit invitation for a Technical HR interviewer to probe edge cases, internal mechanics, and real-world trade-offs. Listing Python, Artificial Intelligence, Deep Learning, or Data Science without deep mathematical grounding and production project ownership inevitably creates fatal vulnerabilities under questioning.</li>
+  <li><strong>Cognitive Friction Under Timed Assessments:</strong> Online coding platforms—including HackerRank, Codility, Mettl, and TCS iON—impose strict time limits. Switching mentally between Python’s dynamic typing and Java’s static typing introduces subtle syntax errors, off-by-one bugs, and wasted debugging minutes.</li>
+  <li><strong>The Enterprise Reality of the Java Ecosystem:</strong> Java remains one of the most deeply entrenched languages powering mission-critical enterprise backends, financial clearing systems, supply-chain platforms, and cloud microservices globally. Product engineering leaders such as Amazon and Zoho, cloud consultancies such as Presidio, and global IT giants such as TCS, Infosys, Cognizant, Wipro, HCLTech, and Kaar Technologies rely extensively on Java and Spring Boot across production systems.</li>
+</ol>
+<p>By committing exclusively to Java—and intentionally omitting unrelated fields such as Artificial Intelligence, Machine Learning, Data Science, or non-technical sales tracks—every single hour of effort compounds within one unified ecosystem. Writing algorithms strengthens fluency with Java’s collections framework and memory model, which directly accelerates backend service development in Spring Boot, which in turn reinforces object-oriented design patterns tested in Low-Level Design interviews.</p>
+
+</section>
+
+<section id="section-2" data-part="part-1" class="pt-12 border-t border-slate-200 dark:border-slate-800/80">
+  <div class="font-mono text-xs text-sky-600 dark:text-sky-400 mb-1">Part 1 · Algorithmic Core</div>
+  <h2>2. The Algorithmic &amp; Quantitative Core: Pure Java Mastery, Pattern Theory, and Concurrency</h2>
+  <p>Before any full-stack project, cloud certification, or architectural diagram is discussed across an interview table, a candidate must pass standardized automated screening rounds. Across the target company landscape, initial screening assessments fall into two distinct operational categories: Product-Tier Algorithmic Assessments (Amazon, Zoho, Light &amp; Wonder, Presidio, Squareshift) and Enterprise Consulting Screening Assessments (TCS, Infosys, Wipro, Cognizant, HCLTech, Kaar Technologies).</p>
+<h3>2.1 Quantitative Aptitude and Java Code-Tracing Precision</h3>
+<p>For global IT consulting firms and mass-recruiting drives—as well as Zoho’s foundational Round 1 screening—quantitative aptitude, logical reasoning, verbal comprehension, and code-output tracing operate as high-elimination filters, frequently removing sixty to seventy percent of initial applicants.</p>
+<ul>
+  <li><strong>Quantitative and Logical Speed:</strong> Mastery of foundational mathematical reasoning—percentages, ratios and proportions, permutations and combinations, probability, time-speed-distance, work-rate problems, and data interpretation—ensures calm, accurate execution under strict per-question timers.</li>
+  <li><strong>Java Internals and Output-Tracing Traps:</strong> Product assessments frequently test deep language literacy through subtle code-output questions involving String pool immutability versus heap object allocation, integer wrapper caching behavior between negative one hundred twenty-eight and positive one hundred twenty-seven, static versus dynamic method dispatch in inheritance hierarchies, and loop boundary conditions. Deep familiarity with Java’s internal execution model transforms these traps into effortless points.</li>
+</ul>
+<h3>2.2 Pattern-Based Data Structures and Algorithms in Pure Java</h3>
+<p>Rather than passively consuming twelve-week academic video lectures on data structures, algorithmic fluency is forged through active, pattern-based problem solving on platforms like LeetCode, concentrating intensely on Easy and Medium difficulty tiers across core data structures. Understanding underlying algorithmic patterns allows a candidate to recognize and solve unseen interview problems systematically rather than relying on rote memorization.</p>
+<h4>A. Arrays, Strings, and In-Place Character Manipulation</h4>
+<p>In Java, strings are immutable objects. Naive string concatenation inside iterative loops generates quadratic time and memory overhead due to repeated heap object allocation and garbage collection pressure. Mastering mutable character buffers (StringBuilder) and direct character-array manipulation is vital—particularly for product companies like Zoho, where Round 2 coding assessments frequently restrict high-level regular expressions or built-in parsing utilities, requiring candidates to write clean, single-pass character loops from scratch.</p>
+<h4>B. The Two-Pointers Paradigm (Index-Based Optimization)</h4>
+<p>A frequent point of conceptual clarity in Java DSA is understanding how the Two-Pointers pattern operates in a language without raw C-style memory-address pointers. In Java, the Two-Pointers paradigm is implemented using two integer index variables tracking positions within an array or string, or two object reference variables traversing linked structures. Its primary algorithmic objective is optimizing brute-force quadratic nested-loop solutions down to linear single-pass execution with constant auxiliary memory:</p>
+<ol>
+  <li><strong>Converging Opposite-End Pointers:</strong> Initializing one index at the start of a sequence and a second index at the end, moving them inward based on comparison conditions. This pattern powers sorted two-sum lookups, container-with-most-water optimization, array reversals, and symmetry or palindrome validation while skipping non-alphanumeric characters in place.</li>
+  <li><strong>Same-Direction Fast and Slow Pointers:</strong> Advancing a scanning pointer ahead while a placement pointer tracks the boundary of valid elements. This pattern solves in-place array deduplication, shifting zeroes to the end while preserving relative element order, and three-way partitioning problems commonly asked across Cognizant, Infosys, and Zoho drives.</li>
+  <li><strong>Tortoise-and-Hare Reference Pointers:</strong> Advancing one object reference by a single node step and a second reference by two steps per iteration, enabling cycle detection in linear time with constant memory and single-pass midpoint discovery in linked lists.</li>
+</ol>
+<h4>C. Sliding Window Optimization</h4>
+<p>Building directly upon same-direction pointers, the Sliding Window pattern maintains a dynamic contiguous subarray or substring window that expands and contracts incrementally as it traverses a sequence. Instead of recomputing sums or character frequencies from scratch for every possible subarray, the window updates its state in constant time as elements enter and leave—solving maximum subarray averages, longest substring without repeating characters, and minimum window containment problems in linear time.</p>
+<h4>D. Hashing Internals (HashMap and HashSet)</h4>
+<p>Hash-based data structures provide constant average-time lookup, insertion, and deletion, making them indispensable for frequency counting, duplicate detection, prefix-sum subarray tracking, and caching architectures. Beyond API usage, understanding the internal mechanics of Java’s HashMap—how hashCode() computes bucket indices, how equals() resolves collisions within a bucket, how load factor triggers dynamic rehashing, and how Java 8 converts long collision chains into balanced red-black trees once bucket depth exceeds eight—is one of the most frequently asked topics in Technical HR rounds.</p>
+<h4>E. Stacks, Queues, and Linked Structures</h4>
+<p>Linear abstract data types model essential real-world execution flows:</p>
+<ul>
+  <li><strong>Monotonic Stacks:</strong> Maintaining elements in strictly increasing or decreasing order to solve next-greater-element, daily temperature span, and histogram area problems in linear time.</li>
+  <li><strong>Queues and Double-Ended Queues (ArrayDeque):</strong> Powering breadth-first level-order traversals and sliding-window maximum tracking.</li>
+  <li><strong>Linked List Architecture and LRU Cache Design:</strong> Mastering pointer manipulation for list reversal and merging, culminating in the classic Least Recently Used (LRU) Cache problem—which combines a HashMap for constant-time key lookup with a Doubly Linked List for constant-time eviction ordering, a perennial favorite in Amazon interviews.</li>
+</ul>
+<h4>F. Trees, Graphs, and Priority Queues (PriorityQueue)</h4>
+<p>To bridge the gap from mid-tier enterprise coding rounds to Amazon SDE-1 standards, algorithmic mastery must extend into hierarchical and networked structures:</p>
+<ul>
+  <li><strong>Binary Trees and Binary Search Trees (BSTs):</strong> Mastering recursive and iterative Depth-First Search (Inorder, Preorder, Postorder), Breadth-First Search (Level-Order Traversal), tree height and diameter calculation, path-sum verification, Lowest Common Ancestor (LCA) discovery, and BST invariant validation.</li>
+  <li><strong>Graph Theory and Traversal:</strong> Representing sparse graphs via adjacency lists, executing Breadth-First Search for shortest paths in unweighted networks, applying Depth-First Search for connected-component discovery (such as counting islands in a grid), and implementing Kahn’s Algorithm for Topological Sorting to resolve dependency graphs.</li>
+  <li><strong>Heaps (PriorityQueue):</strong> Leveraging binary min-heaps and max-heaps to solve Top-K frequent element extraction, Kth-largest stream tracking, and interval scheduling problems in logarithmic time per operation.</li>
+</ul>
+<h3>2.3 Practical Java Concurrency Fundamentals</h3>
+<p>While undergraduate operating systems courses introduce theoretical threads and locks, modern backend interviews evaluate practical concurrency awareness in Java. When thousands of concurrent HTTP requests arrive at a backend service, naive shared-state mutation causes race conditions and corrupted data. Mastering thread-safe concurrent maps (ConcurrentHashMap), lock-free atomic variables (AtomicInteger and AtomicLong utilizing Compare-And-Swap CPU instructions), fine-grained synchronization blocks, and managed asynchronous thread pools (ExecutorService and Spring’s asynchronous task execution) connects algorithmic thinking directly to high-throughput distributed backend engineering.</p>
+
+</section>
+
+<!-- PART 2: SECTION 3 -->
+<section id="part-2" data-part="part-2" class="pt-12 border-t border-slate-200 dark:border-slate-800/80">
+  <div class="font-mono text-xs text-sky-600 dark:text-sky-400 mb-1">Part 2 · Project Pipeline Architecture</div>
+  <h2>3. Architectural Blueprint: The Three-Stage Progressive Full-Stack Project Pipeline</h2>
+  <p>In technical interviews across both product engineering organizations and global IT consultancies, a candidate’s project portfolio serves as the primary evidence of engineering maturity. However, most undergraduate portfolios suffer from a fatal flaw: they consist of disconnected, tutorial-driven CRUD (Create, Read, Update, Delete) applications—such as generic to-do lists, static e-commerce clones, or basic library catalogs—that demonstrate little beyond copying boilerplate code. Experienced interviewers immediately recognize tutorial projects because candidates struggle when asked to justify database schema choices, explain concurrency safeguards, or trace how the system behaves under partial failure.</p>
+<p>To establish undeniable architectural credibility ahead of 5th and 6th semester early placement drives, this blueprint replaces generic clones with a three-stage progressive full-stack project pipeline. Rather than building three unrelated apps of equal simplicity, each stage is deliberately engineered to introduce a higher tier of software complexity:</p>
+<ul>
+  <li><strong>Stage 1 (The Foundation Build):</strong> Masters clean layered Spring Boot architecture, relational data normalization, stateless token-based security, and centralized error handling through a Role-Based School Student Mark Entry Portal.</li>
+  <li><strong>Stage 2 (The Enterprise Workflow Build):</strong> Masters ACID transactional concurrency, expiration-driven inventory ledgering, composite database indexing, and hardware-decoupled telemetry pipelines through a Smart Cold-Chain &amp; FEFO Inventory Tracker.</li>
+  <li><strong>Stage 3 (The Cloud Infrastructure Build):</strong> Masters thread-safe HTTP traffic shaping, developer API key governance, and fault-tolerant asynchronous event delivery through an Automated API Rate-Limiter &amp; Webhook Delivery Gateway.</li>
+</ul>
+<p>Across all three builds, the technology stack remains unified—Java, Spring Boot, Spring Security with JSON Web Tokens (JWT), relational databases (MySQL or PostgreSQL), and modern web interfaces (React or HTML5/CSS3/JavaScript)—ensuring that every lesson learned in Stage 1 compounds directly into Stages 2 and 3.</p>
+<h3>3.1 Stage 1 — Foundation Build: Role-Based School Student Mark Entry Portal</h3>
+<h4>3.1.1 Functional Scope and Domain Modeling</h4>
+<p>Before attempting distributed systems or concurrent algorithms, an engineer must achieve effortless fluency in clean, maintainable full-stack wiring. The School Student Mark Entry Portal provides a realistic, well-bounded academic workflow involving three distinct user personas with strict operational boundaries:</p>
+<ol>
+  <li><strong>System Administrators:</strong> Responsible for provisioning academic terms, registering faculty and student accounts, defining subject catalogs, and mapping specific teachers to their authorized classes and subjects.</li>
+  <li><strong>Subject Teachers:</strong> Authenticate into a personalized workspace displaying only the classes and subjects assigned to them, enabling secure entry, modification, and batch submission of examination marks.</li>
+  <li><strong>Students:</strong> Authenticate into a read-only portal to inspect verified subject-wise performance, cumulative percentages, and structured academic report summaries.</li>
+</ol>
+<h4>3.1.2 Core Architectural Disciplines Established</h4>
+<p>Although functionally accessible, the School Student Mark Entry Portal is built to enforce strict enterprise engineering standards that many students neglect until their first industry job:</p>
+<ul>
+  <li><strong>Strict Four-Layer Separation of Concerns:</strong> Incoming HTTP traffic enters through dedicated REST Controllers, which handle request validation and HTTP status mapping without containing business rules. All domain logic resides within Service Components, which coordinate data persistence through Repository Interfaces backed by relational tables. Crucially, internal database entity models are never serialized directly over HTTP responses; instead, dedicated Data Transfer Objects (DTOs) decouple internal database schemas from public API contracts. This prevents sensitive columns (such as salted password hashes) from leaking over the network and eliminates infinite recursion errors during JSON serialization of bidirectional entity relationships.</li>
+  <li><strong>Stateless Authentication and Role-Based Access Control (RBAC):</strong> Rather than relying on memory-heavy server-side HTTP sessions that hinder horizontal scaling, authentication is implemented via stateless JSON Web Tokens (JWT). Upon valid login credentials verified against BCrypt password hashes, the backend issues a cryptographically signed token embedding the user’s identity and assigned role claims. Custom security filters intercept every subsequent API request, validate token signatures and expiration timestamps, and enforce both coarse-grained role checks (preventing students from accessing teacher endpoints) and fine-grained resource ownership checks (verifying that a Mathematics teacher cannot alter marks belonging to a Physics teacher’s subject).</li>
+  <li><strong>Centralized Global Exception Handling:</strong> Naive student projects allow unhandled runtime exceptions to bubble up as raw, unstructured stack traces or generic server errors. By implementing a centralized exception interceptor across all controllers, domain-specific violations—such as duplicate mark entries for the same examination, out-of-range scores exceeding maximum marks, or unauthorized subject access—are translated into consistent, human-readable JSON error responses paired with accurate HTTP status semantics (400 Bad Request, 401 Unauthorized, 403 Forbidden, and 404 Not Found).</li>
+  <li><strong>Relational Integrity and Composite Uniqueness Constraints:</strong> The underlying relational schema enforces strict referential integrity across user accounts, subject assignments, and examination records. Applying composite uniqueness constraints across student identifiers, subject identifiers, and examination types guarantees at the database engine level that duplicate mark rows cannot corrupt academic transcripts even under rapid double-click submissions.</li>
+</ul>
+<h3>3.2 Stage 2 — Enterprise Supply-Chain Build: Smart Cold-Chain &amp; FEFO Inventory Tracker</h3>
+<h4>3.2.1 Industrial Context and Operational Challenges</h4>
+<p>Supply-chain optimization, warehouse logistics, and perishable inventory governance represent mission-critical engineering domains for global technology leaders (such as Amazon’s fulfillment and logistics network) as well as enterprise ERP consultancies (such as Kaar Technologies, Cognizant, Infosys, and HCLTech). In pharmaceutical, vaccine, and cold-storage distribution networks, financial loss and public health risks emerge from two primary operational failures:</p>
+<ol>
+  <li><strong>Suboptimal Inventory Rotation:</strong> Many basic warehouse systems rely on naive First-In, First-Out (FIFO) stock deduction or manual bin selection. In real supply chains, however, supplier shipments rarely arrive in strict chronological order of expiration; a newly delivered batch from a secondary distributor may expire months earlier than an existing batch already resting in cold storage. Dispatching newer stock while older stock expires on the shelf creates massive preventable waste.</li>
+  <li><strong>Cold-Chain Thermal Excursions:</strong> Temperature-sensitive biologics, insulin, vaccines, and perishable food items must remain within narrow thermal envelopes (typically two to eight degrees Celsius). If a refrigeration unit degrades or a cold-room door remains unsealed, delayed anomaly detection results in silent product spoilage and regulatory compliance failure.</li>
+</ol>
+<p>The Smart Cold-Chain &amp; FEFO Inventory Tracker addresses both operational challenges through a unified transactional inventory engine and a hardware-decoupled thermal monitoring pipeline.</p>
+<h4>3.2.2 The FEFO (First-Expired, First-Out) Allocation Engine</h4>
+<p>Unlike entry-level inventory projects where fulfilling an order merely decrements a single integer column on a product row, enterprise warehouse management requires batch-level ledgering. Every incoming shipment is recorded as a distinct inventory batch possessing a unique batch code, storage zone location, available unit count, manufacturing date, expiration date, and safety status.</p>
+<p>When a hospital or retail client places an order for a requested quantity of units, the backend executes a deterministic FEFO Allocation Engine:</p>
+<ul>
+  <li><strong>ACID Transactional Integrity and Concurrency Locking:</strong> The entire dispatch workflow executes inside an atomic database transaction. To prevent race conditions when two warehouse operators simultaneously dispatch the same product, the engine utilizes row-level locking or optimistic concurrency version checks—guaranteeing that two orders can never double-allocate the same physical batch units.</li>
+  <li><strong>Expiration-Sorted Greedy Allocation:</strong> The service queries all active, unspoiled batches belonging to the requested product (status = SAFE and available_quantity &gt; 0) sorted strictly in ascending order of expiration date. Iterating through this prioritized batch list, the engine greedily allocates units from the earliest-expiring batch first. If the oldest batch contains fewer units than the order requires, the engine exhausts that batch completely and seamlessly draws the remaining balance from the next earliest-expiring batch, generating an itemized warehouse pick-list receipt specifying exact batch codes and storage zones.</li>
+  <li><strong>Composite B-Tree Database Indexing:</strong> Because every order triggers a filtered, expiration-sorted lookup across potentially thousands of historical and active batches, the database schema incorporates a composite index spanning product identifier, batch safety status, and expiration date. In Technical HR interviews, explaining how a composite index eliminates expensive full-table scans and file-sort operations directly demonstrates database performance engineering.</li>
+</ul>
+<h4>3.2.3 Hardware-Decoupled Telemetry Ingestion and Thermal Alert Pipeline</h4>
+<p>A cornerstone architectural concept demonstrated in Stage 2 is decoupling core backend software from physical data-acquisition hardware via standardized REST interfaces. Because a student development environment does not include industrial cold-storage rooms, the backend exposes a clean telemetry ingestion endpoint designed to receive standardized JSON payloads containing storage zone identifiers, temperature readings, and humidity metrics.</p>
+<p>Because the ingestion layer relies purely on HTTP and JSON contracts without hardcoding hardware dependencies, the exact same backend service operates seamlessly across three distinct modes without modifying a single line of business logic:</p>
+<ol>
+  <li><strong>Automated Background Telemetry Simulator:</strong> A scheduled Java background worker periodically generates realistic baseline temperature readings within safe operating bounds (two to six degrees Celsius), populating historical time-series charts on the operations dashboard.</li>
+  <li><strong>Interactive Fault-Injection Control Panel:</strong> During live technical interviews or system demonstrations, an interactive dashboard control allows the presenter to inject a simulated refrigeration failure (such as sixteen degrees Celsius) into a specific storage zone. Within milliseconds, the backend detects the threshold breach, transitions the storage zone status to critical danger, automatically flags every active medicine batch housed inside that zone as at-risk, and broadcasts an urgent spoilage alert to warehouse managers.</li>
+  <li><strong>Optional Low-Cost Physical IoT Hardware Integration:</strong> Because the backend API is completely agnostic to the sender, connecting a real physical temperature sensor—such as an inexpensive Wi-Fi microcontroller (ESP8266 NodeMCU) paired with a digital temperature sensor (DHT11 or DS18B20)—requires zero changes to the Java Spring Boot codebase. The microcontroller simply transmits real ambient room readings over Wi-Fi to the existing REST endpoint, demonstrating true physical-to-cloud interoperability.</li>
+</ol>
+<h4>3.2.4 Automated Clearance Markdowns and Safety-Stock Reorder Governance</h4>
+<p>Beyond real-time thermal monitoring, a background batch-auditing scheduler executes daily maintenance rules across the warehouse ledger. Any inventory batch approaching within five days of its expiration date is automatically tagged with a thirty-percent clearance discount flag to accelerate liquidation before total write-off. Concurrently, whenever aggregate safe stock for any product falls below its configured safety threshold, the system automatically generates a restock requisition alert for procurement teams.</p>
+<h3>3.3 Stage 3 — Cloud Infrastructure &amp; Concurrency Build: Automated API Rate-Limiter &amp; Webhook Delivery Gateway</h3>
+<h4>3.3.1 Strategic Rationale for Building Developer Infrastructure</h4>
+<p>While consumer-facing applications demonstrate standard user-interface workflows, building B2B developer infrastructure middleware—modeled after cloud-native services such as AWS API Gateway and Stripe’s Webhook Delivery Engine—immediately elevates a candidate’s profile in product engineering interviews at Amazon, Zoho, Presidio, and Light &amp; Wonder. Developer infrastructure projects require solving low-level systems challenges that never arise in basic CRUD apps: protecting shared servers from abusive traffic bursts, managing cryptographic API credentials, handling thread contention under high concurrency, and guaranteeing reliable message delivery across unreliable networks.</p>
+<h4>3.3.2 Custom Token Bucket Rate-Limiting Filter</h4>
+<p>Publicly exposed APIs are inherently vulnerable to accidental infinite loops in client scripts, sudden traffic spikes, and denial-of-service abuse. Without active traffic shaping, a single misbehaving client can exhaust database connection pools and degrade service availability for every other user.</p>
+<p>To enforce fair resource allocation, the gateway implements a custom Token Bucket Rate-Limiting Filter directly inside the Spring Security HTTP filter chain:</p>
+<ul>
+  <li><strong>Algorithmic Mechanics:</strong> Each registered developer application is issued a unique API key associated with a configurable bucket capacity (maximum burst size) and a continuous token refill rate (such as ten requests per sixty-second window). Whenever an incoming HTTP request arrives carrying an API key header, the filter intercepts execution before any business controller is invoked.</li>
+  <li><strong>Thread-Safe Concurrency Control:</strong> Because dozens of requests carrying the same API key may arrive simultaneously across separate worker threads, token calculation and decrementing are protected using thread-safe concurrent maps and fine-grained synchronization locks. The filter calculates elapsed time since the previous request, refills tokens proportionally up to the maximum bucket capacity, and atomically consumes one token.</li>
+  <li><strong>Standardized HTTP Throttling Semantics:</strong> When tokens remain available, the filter attaches transparent rate-limit metadata headers indicating remaining quota and forwards the request downstream. When the bucket reaches zero, the filter immediately short-circuits the request and returns an HTTP 429 Too Many Requests status response paired with a Retry-After directive—shielding backend controllers and databases from excess load.</li>
+</ul>
+<h4>3.3.3 Fault-Tolerant Webhook Dispatcher with Exponential Backoff and Dead-Letter Recovery</h4>
+<p>In modern event-driven integrations, third-party client applications rely on webhooks—automated HTTP callbacks pushed from the provider whenever asynchronous events occur (such as a completed transaction, status update, or alert trigger). However, downstream client servers frequently experience transient network timeouts, deployment restarts, or temporary 500-series server errors. Simply firing a single HTTP request and discarding failures results in lost business events and broken integrations.</p>
+<p>The gateway resolves this challenge through a persistent, asynchronous Webhook Delivery Engine:</p>
+<ol>
+  <li><strong>Transactional Outbox Persistence:</strong> Whenever an event is triggered, the gateway persists the event payload and target client URL into a durable delivery ledger before attempting network transmission, ensuring zero message loss even if the gateway itself restarts.</li>
+  <li><strong>Cryptographic Payload Signing:</strong> Before dispatching the HTTP callback, the engine computes an HMAC-SHA256 cryptographic signature using the client’s secret key and attaches it as a custom request header, enabling receiving servers to verify payload authenticity and prevent spoofing attacks.</li>
+  <li><strong>Asynchronous Execution and Exponential Backoff Retries:</strong> Delivery tasks execute on a dedicated asynchronous worker pool so main API threads remain non-blocking. If a client endpoint fails to acknowledge receipt with a 2xx success code within a strict timeout window, the engine schedules automated retries using exponential backoff intervals (such as retrying after ten seconds, then thirty seconds, then ninety seconds) rather than hammering a struggling client server with immediate retries.</li>
+  <li><strong>Dead-Letter Queue (DLQ) Isolation and Replay:</strong> If an endpoint remains unreachable after exhausting maximum retry attempts, the delivery record transitions to a DEAD_LETTER state. Through the developer dashboard, engineers can inspect failure response codes, diagnose payload issues, and trigger one-click manual replays once the downstream client service recovers.</li>
+</ol>
+
+</section>
+
+<!-- PART 3: SECTION 4 -->
+<section id="part-3" data-part="part-3" class="pt-12 border-t border-slate-200 dark:border-slate-800/80">
+  <div class="font-mono text-xs text-sky-600 dark:text-sky-400 mb-1">Part 3 · Event-Driven Architecture</div>
+  <h2>4. Event-Driven Architecture with Apache Kafka: Decoupling, High-Throughput Streaming, and Fault Tolerance</h2>
+  <h3>4.1 The Limits of Synchronous Request-Response Systems</h3>
+<p>In traditional monolithic web applications, components communicate almost exclusively through synchronous, blocking HTTP request-response chains. When a user initiates an action—such as placing an order, recording a storage-room temperature spike, or triggering a webhook notification—the originating thread invokes downstream services sequentially and waits idle until every single operation completes before returning a response to the user interface.</p>
+<p>While synchronous communication is easy to reason about in small prototypes, it introduces severe architectural fragility as system complexity and traffic volume grow:</p>
+<ul>
+  <li><strong>Temporal Coupling and Cascading Latency:</strong> If an order-dispatch service must synchronously update inventory tables, write an audit log, dispatch an email notification, and push an external webhook before returning an acknowledgment, total user latency becomes the sum of every downstream step. Worse, if a single non-critical downstream service (such as an external webhook endpoint or analytics logger) experiences a five-second network stall, the primary user-facing API thread blocks completely, degrading responsiveness across the entire platform.</li>
+  <li><strong>Traffic Spikes and Thread-Pool Exhaustion:</strong> In scenarios where thousands of telemetry readings or API webhook events arrive within a few seconds, synchronous processing overwhelms fixed-size web server thread pools and exhausts relational database connection pools, resulting in dropped requests and cascading service outages.</li>
+  <li><strong>Rigid Point-to-Point Dependencies:</strong> Adding a new downstream consumer—such as introducing a real-time analytics dashboard or an automated restock engine alongside an existing alert service—requires modifying the core producer code to invoke yet another endpoint, violating open-closed architectural principles.</li>
+</ul>
+<p>To elevate the project ecosystem from traditional synchronous CRUD applications into resilient, cloud-native distributed systems, Apache Kafka is integrated as the central event-streaming backbone.</p>
+<h3>4.2 Core Architectural Primitives of Apache Kafka</h3>
+<p>Unlike traditional transient message queues that delete messages immediately upon consumption, Apache Kafka operates as a distributed, partitioned, immutable append-only commit log. Understanding and articulating its core architectural primitives in technical interviews demonstrates deep systems literacy prized by engineering teams at Amazon, Zoho, Presidio, and European enterprise organizations:</p>
+<h4>1. Topics and Immutable Event Logs</h4>
+<p>An event stream in Kafka is organized into named categories called Topics (such as coldchain.telemetry.alerts or gateway.webhook.events). Producers append immutable event records to the end of a topic log in chronological order. Because records remain persisted on disk for a configurable retention period (such as twenty-four hours or seven days) rather than vanishing upon first read, multiple independent services can consume the exact same event stream at their own pace—and even replay historical events from an earlier offset during debugging or disaster recovery.</p>
+<h4>2. Partitions, Ordering Guarantees, and Horizontal Parallelism</h4>
+<p>To achieve massive horizontal throughput beyond the limits of a single server disk, every Kafka topic is subdivided into multiple ordered Partitions.</p>
+<ul>
+  <li><strong>Partition Key Routing:</strong> When a producer publishes an event accompanied by a partition key—such as a storageZoneId in the Cold-Chain Tracker or a clientId in the API Gateway—Kafka hashes the key to route all events sharing that identifier to the exact same partition.</li>
+  <li><strong>Strict Per-Key Ordering:</strong> Because Kafka guarantees strict sequential ordering within an individual partition, all temperature readings for Storage Zone A1 or all webhook state transitions for Client X are guaranteed to be processed in the exact order they occurred, eliminating out-of-order race conditions while allowing different zones or clients to be processed concurrently across parallel partitions.</li>
+</ul>
+<h4>3. Consumer Groups and Elastic Load Balancing</h4>
+<p>Downstream Spring Boot services subscribe to topics as members of a Consumer Group. Kafka automatically distributes topic partitions evenly across active instances within a consumer group:</p>
+<ul>
+  <li>If a topic has four partitions and two Spring Boot consumer instances are running, each instance handles two partitions.</li>
+  <li>If traffic surges and two additional instances are spun up, Kafka automatically rebalances partition ownership so all four instances process one partition each in parallel.</li>
+  <li>Conversely, if one consumer instance crashes unexpectedly, Kafka detects the heartbeat failure and seamlessly reassigns its partitions to healthy surviving instances without losing a single message.</li>
+</ul>
+<h4>4. Offset Management and Delivery Semantics</h4>
+<p>Each consumer tracks its reading progress within a partition using a monotonically increasing integer pointer called an Offset. By configuring manual offset acknowledgment (AckMode.MANUAL_IMMEDIATE) after database persistence succeeds, the system enforces At-Least-Once Delivery Semantics—ensuring that if a consumer crashes mid-processing, the unacknowledged message is cleanly redelivered upon recovery rather than silently dropped. Pairing manual offset commits with idempotency keys in the relational database prevents duplicate side effects if an event is redelivered.</p>
+<h3>4.3 Integrating Apache Kafka Into the Flagship Projects</h3>
+<p>Rather than introducing Kafka as an isolated, artificial "hello-world" exercise, it is woven directly into the two flagship projects to solve real architectural bottlenecks:</p>
+<h4>A. Event-Driven Webhook Streaming in the API Rate-Limiter &amp; Webhook Gateway</h4>
+<p>In Stage 3, decoupling incoming event ingestion from external HTTP webhook delivery transforms system reliability:</p>
+<ol>
+  <li><strong>Fast Non-Blocking Ingestion:</strong> When a client application triggers an event via the gateway API, the Spring Boot producer validates the request, publishes the event payload onto the primary Kafka topic (gateway.webhooks.outbound) keyed by clientId, and immediately returns an HTTP 202 Accepted response in under five milliseconds—without waiting for external client servers to respond.</li>
+  <li><strong>Asynchronous Consumer Dispatch:</strong> A dedicated Spring Boot Kafka consumer group reads events from gateway.webhooks.outbound, computes the HMAC-SHA256 cryptographic signature, and executes the outbound HTTP POST callback to the client’s registered URL.</li>
+  <li><strong>Topic-Based Retry and Dead-Letter Pipeline:</strong> If a downstream client server fails with a timeout or 500-series error, rather than blocking the primary consumer partition (which would stall healthy clients), the consumer publishes the failed message onto a dedicated retry topic (gateway.webhooks.retry) or routes exhausted attempts into a persistent Dead-Letter Topic (gateway.webhooks.dlq). This non-blocking retry pattern mirrors production architectures used across large-scale cloud payment and messaging gateways.</li>
+</ol>
+<h4>B. Real-Time Thermal Anomaly Streaming in the Smart Cold-Chain &amp; FEFO Tracker</h4>
+<p>In Stage 2, Kafka transforms thermal telemetry from a tightly coupled database poll into a reactive event pipeline:</p>
+<ol>
+  <li><strong>Telemetry Stream Ingestion:</strong> Every temperature reading submitted to the ingestion endpoint is published to a partitioned telemetry topic (coldchain.telemetry.raw) keyed by storageZoneId.</li>
+  <li><strong>Multi-Consumer Fan-Out Architecture:</strong> Because Kafka allows multiple independent consumer groups to read the same topic simultaneously, a single thermal breach event (temperature &gt; 8.0°C) fans out cleanly to three decoupled consumers:
+<ul>
+  <li><strong>The Inventory Quarantine Consumer:</strong> Immediately flags all active medicine batches residing in the affected storage zone as AT_RISK so the FEFO dispatch engine excludes them from hospital orders.</li>
+  <li><strong>The Manager Alerting Consumer:</strong> Persists high-priority alert notifications and pushes real-time warning badges to the operations dashboard.</li>
+  <li><strong>The Time-Series Audit Consumer:</strong> Batches historical sensor readings into relational telemetry logs for regulatory compliance reporting.</li>
+</ul></li>
+</ol>
+<h3>4.4 Architectural Interview Mastery: Articulating Trade-Offs</h3>
+<p>In technical interviews at Amazon, Zoho, Presidio, and European enterprise engineering teams, introducing Apache Kafka unlocks high-level architectural discussions. Candidates can clearly articulate why Kafka was chosen over simple synchronous REST calls—highlighting temporal decoupling, partition-level ordering guarantees, horizontal consumer scaling, replayability via offset retention, and non-blocking dead-letter isolation—while also demonstrating engineering maturity by noting when synchronous ACID transactions (such as direct FEFO stock deduction) remain superior to asynchronous messaging.</p>
+
+</section>
+
+<!-- PART 4: SECTION 5 -->
+<section id="part-4" data-part="part-4" class="pt-12 border-t border-slate-200 dark:border-slate-800/80">
+  <div class="font-mono text-xs text-sky-600 dark:text-sky-400 mb-1">Part 4 · Cloud-Native Production Engineering</div>
+  <h2>5. Operationalizing Cloud Theory: From NPTEL Certification to Cloud-Native Production Engineering</h2>
+  <p>Completing a three-month (twelve-week) NPTEL Cloud Computing certification provides a rigorous academic foundation across distributed computing paradigms, hardware virtualization, hypervisor architectures, cloud service models (Infrastructure-as-a-Service, Platform-as-a-Service, and Software-as-a-Service), horizontal load balancing, distributed storage systems, and Service Level Agreement (SLA) governance. However, in technical interviews across product companies and cloud-native consultancies (such as Amazon, Presidio, Zoho, Cognizant, and Infosys), academic certification alone is treated as a starting credential rather than final proof of capability. Interviewers consistently probe whether a candidate can translate theoretical cloud principles into concrete, repeatable production engineering practices.</p>
+<p>To bridge the gap between academic cloud theory and real-world software delivery, four operational pillars wrap directly around every Java Spring Boot and Apache Kafka project: OS-Level Containerization (Docker &amp; Docker Compose), Automated Continuous Integration &amp; Delivery (GitHub Actions CI/CD), Distributed In-Memory Caching (Redis), and Full-Stack Production Observability (Spring Boot Actuator, Prometheus, and Grafana).</p>
+<h3>5.1 Translating NPTEL Cloud Theory Into Concrete Engineering Decisions</h3>
+<p>Every architectural choice in the deployment layer maps directly to a core concept from the NPTEL Cloud Computing curriculum:</p>
+
+  
+<div class="table-wrap">
+  <table>
+    <thead>
+      <tr>
+        <th>NPTEL Cloud Computing Theoretical Pillar</th>
+        <th>Concrete Engineering Implementation in Flagship Projects</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Stateless Horizontal Scaling &amp; Elastic Load Balancing</strong></td>
+        <td>Eliminating server-side session state in favor of cryptographically signed JWT tokens and externalized Redis memory stores—allowing multiple Spring Boot container instances to scale horizontally behind a reverse proxy or load balancer without sticky-session bottlenecks.</td>
+      </tr>
+      <tr>
+        <td><strong>Hardware Virtualization vs. OS-Level Containerization</strong></td>
+        <td>Contrasting full guest-OS Type-1/Type-2 hypervisors against lightweight Docker containers sharing the host Linux kernel, achieving sub-second startup times, minimal memory overhead, and deterministic environment parity across development and cloud servers.</td>
+      </tr>
+      <tr>
+        <td><strong>Fault Tolerance, High Availability &amp; SLA Compliance</strong></td>
+        <td>Engineering resilient retry pipelines, dead-letter queues, health-check endpoints, and graceful error handling to maintain system availability even when external dependencies or downstream client servers experience transient outages.</td>
+      </tr>
+      <tr>
+        <td><strong>Cloud Security, Multi-Tenancy &amp; IAM Governance</strong></td>
+        <td>Enforcing principle-of-least-privilege role authorization, salted BCrypt credential storage, scoped developer API keys, HMAC payload signatures, and environment-injected secret variables.</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+  <h3>5.2 Containerization and Multi-Service Orchestration (Docker &amp; Docker Compose)</h3>
+<p>A classic failure mode in undergraduate software projects is environment drift—an application runs smoothly on a student’s local Windows or Linux laptop configured with a specific JDK version and local database port, yet fails immediately when deployed onto a cloud server or evaluated on another machine.</p>
+<h4>Multi-Stage Container Packaging</h4>
+<p>To guarantee deterministic execution everywhere, every Java Spring Boot application is packaged using a multi-stage Docker build strategy:</p>
+<ul>
+  <li><strong>Builder Stage:</strong> A full Maven and JDK container image compiles the Java source code, resolves dependencies, executes automated unit tests, and packages the executable application artifact.</li>
+  <li><strong>Minimal Runtime Stage:</strong> Only the compiled executable artifact is copied into a stripped-down, lightweight Java Runtime Environment (JRE) base image—discarding compilers, build caches, and source files. This reduces final container image size by over sixty percent, accelerates cloud deployment pull times, and minimizes the security attack surface.</li>
+</ul>
+<h4>Local Distributed Topology via Docker Compose</h4>
+<p>Because modern enterprise applications rarely run in isolation, Docker Compose orchestrates the complete distributed ecosystem with a single declarative command. Across an isolated virtual bridge network, Docker Compose launches and links the Java Spring Boot backend, the relational database (MySQL or PostgreSQL) with persistent volume storage, the Redis in-memory cache, the Apache Kafka event broker, and the Prometheus and Grafana monitoring stack. In Technical HR interviews, demonstrating a working multi-container architecture proves practical command over container networking, internal DNS service discovery, port mapping, and environment variable injection.</p>
+<h3>5.3 Automated CI/CD Pipelines (GitHub Actions)</h3>
+<p>In professional software organizations, human developers never manually compile code on their laptops and upload binaries to production servers. Every code change flows through automated Continuous Integration and Continuous Delivery (CI/CD) pipelines that enforce build quality before code is merged or deployed.</p>
+<p>Integrating GitHub Actions directly into each project repository establishes genuine DevOps hygiene at zero financial cost:</p>
+<ol>
+  <li><strong>Automated Build &amp; Dependency Verification:</strong> Every git push or pull request automatically provisions an ephemeral Linux runner, configures the target Java Development Kit, caches Maven dependencies for rapid execution, and compiles the entire codebase from scratch to guarantee zero broken commits reach the main branch.</li>
+  <li><strong>Automated Test Gatekeeping:</strong> The pipeline automatically executes the full JUnit 5 test suite prior to packaging. If a single business logic assertion fails—such as a regression in FEFO expiry sorting or rate-limit token calculation—the pipeline halts immediately and flags the commit as failing.</li>
+  <li><strong>Container Image Validation &amp; Continuous Deployment:</strong> Upon passing all verification checks on the main branch, the workflow validates the multi-stage Docker image build and triggers automated zero-downtime redeployment to free-tier cloud hosting providers (such as Render or Railway), ensuring the live portfolio URL always reflects the latest verified commit.</li>
+</ol>
+<h3>5.4 Distributed In-Memory Caching Layer (Redis)</h3>
+<p>In system design interviews at product companies like Amazon, Zoho, and Presidio, one of the most foundational scalability questions is: "Your relational database performs well with one hundred users, but how do you prevent disk I/O bottlenecks when ten thousand concurrent users read the exact same data every second?"</p>
+<p>Integrating Redis—an ultra-fast, open-source, in-memory key-value data store—solves this read-throughput bottleneck while reinforcing stateless backend design:</p>
+<ul>
+  <li><strong>Read-Through Caching Pattern:</strong> Frequently accessed, relatively static reference data—such as active product catalogs, cold-storage thermal thresholds, and developer API client rate-limit configurations—is cached in Redis RAM using Spring Cache abstractions. On the first request (a cache miss), the service queries MySQL, stores the serialized result in Redis with a deterministic Time-To-Live (TTL) expiration window, and returns the payload. Subsequent requests hit Redis directly in sub-two-millisecond memory lookups, reducing relational database query load by up to ninety percent.</li>
+  <li><strong>Explicit Cache Invalidation Discipline:</strong> Caching introduces the classic distributed-systems challenge of stale data. Whenever an administrator updates a storage room’s temperature threshold or modifies an API client’s rate-limit quota, explicit cache eviction rules immediately purge the outdated Redis entry—ensuring subsequent reads fetch fresh data from the relational source of truth.</li>
+  <li><strong>Distributed Rate-Limiting State:</strong> In the API Rate-Limiter &amp; Webhook Gateway, storing sliding-window or token-bucket counters inside Redis rather than local JVM heap memory enables multiple horizontally scaled Spring Boot instances behind a load balancer to enforce global per-client rate limits accurately.</li>
+</ul>
+<h3>5.5 Production Observability: Spring Boot Actuator, Prometheus, and Grafana</h3>
+<p>Building a working software feature is only half of production engineering; the other half is observability—knowing at every second whether the system is healthy, how fast it is responding, where latency bottlenecks are forming, and when error rates spike. Directly operationalizing the SLA monitoring and health governance concepts from NPTEL Cloud Computing, the architecture embeds a complete three-tier observability stack:</p>
+<ol>
+  <li><strong>Application Telemetry Exposure (Spring Boot Actuator + Micrometer):</strong> Enabling Spring Boot Actuator exposes production-grade operational endpoints (/actuator/health, /actuator/metrics, and /actuator/prometheus). Through Micrometer instrumentation, the Java application automatically tracks JVM heap memory utilization, garbage collection pauses, active database connection pool saturation (HikariCP), HTTP request throughput, and custom domain counters (such as total HTTP 429 rate-limit rejections or cold-chain thermal alerts triggered).</li>
+  <li><strong>Time-Series Metrics Scraping (Prometheus):</strong> Running inside the Docker Compose topology, Prometheus periodically scrapes the Spring Boot metrics endpoint at fixed fifteen-second intervals, storing multi-dimensional time-series metrics optimized for rapid range queries and threshold alerting.</li>
+  <li><strong>Real-Time Operational Dashboards (Grafana):</strong> Connected to Prometheus as a data source, Grafana renders live visual dashboards displaying API p95/p99 latency curves, requests-per-second throughput, JVM memory trends, and error-rate gauges. During Technical HR interviews, showcasing a live Grafana dashboard alongside running Java services visually demonstrates enterprise Site Reliability Engineering (SRE) awareness that distinguishes a candidate from typical undergraduate applicants.</li>
+</ol>
+<h3>5.6 Zero-Cost Cloud Deployment Architecture</h3>
+<p>To ensure every project is publicly verifiable via live HTTPS endpoints without incurring cloud billing risks or requiring credit-card commitments, the deployment topology leverages modern free-tier cloud infrastructure:</p>
+<ul>
+  <li><strong>Backend Compute:</strong> Containerized Spring Boot services deployed on free-tier cloud PaaS platforms (such as Render or Railway via the GitHub Student Developer Pack) configured exclusively through encrypted environment variables.</li>
+  <li><strong>Managed Relational &amp; In-Memory Storage:</strong> Cloud-hosted PostgreSQL/MySQL databases (via Aiven or Neon) paired with managed free-tier Redis instances (Upstash or Redis Cloud).</li>
+  <li><strong>Global Edge Frontend Delivery:</strong> React or HTML5/CSS3/JavaScript dashboards deployed on Vercel or Netlify with automatic HTTPS certificates and global CDN caching.</li>
+</ul>
+
+</section>
+
+<!-- PART 5: SECTIONS 6 & 7 -->
+<section id="part-5" data-part="part-5" class="pt-12 border-t border-slate-200 dark:border-slate-800/80">
+  <div class="font-mono text-xs text-sky-600 dark:text-sky-400 mb-1">Part 5 · Quality Assurance &amp; Career Matrix</div>
+  <h2>6. Automated Quality Assurance and SDET Engineering Practices</h2>
+  <p>In traditional undergraduate software projects, verification is treated as an afterthought—limited to manually clicking a few buttons on a user interface immediately before a demonstration. In enterprise software engineering, however, manual verification does not scale. Modern engineering organizations across both product companies (such as Amazon, Zoho, and Light &amp; Wonder) and global IT consulting leaders (such as Cognizant, Infosys, TCS, Wipro, and HCLTech) treat automated quality assurance as a first-class engineering discipline.</p>
+<p>By embedding automated testing directly into the Java Full-Stack development workflow, the candidate accomplishes two strategic objectives simultaneously: first, guaranteeing that complex business logic (such as FEFO batch allocation and Token Bucket rate-limiting) remains mathematically sound across code changes; and second, unlocking direct eligibility for Software Development Engineer in Test (SDET) and Automation QA hiring tracks—which frequently recruit large campus cohorts alongside core developer pools.</p>
+<h3>6.1 The Testing Pyramid Applied to Java Spring Boot Systems</h3>
+<p>To achieve thorough test coverage without creating brittle, slow-running test suites, verification is organized across three complementary layers:</p>
+<h4>1. Isolated Unit Testing (JUnit 5 and Mockito)</h4>
+<p>At the base of the testing pyramid sit fast, isolated unit tests executed in milliseconds without starting a web server or connecting to an external database. Using JUnit 5 alongside Mockito to simulate repository dependencies, dedicated unit test suites verify critical edge cases inside the service layer:</p>
+<ul>
+  <li><strong>FEFO Allocation Edge Cases:</strong> Confirming that when an order spans three inventory batches with staggered expiration dates, the service exhausts the earliest-expiring batch first, splits the remaining balance accurately across subsequent batches, skips batches flagged as spoiled or expired, and throws a domain exception when aggregate safe inventory is insufficient.</li>
+  <li><strong>Rate-Limiting and Backoff Calculations:</strong> Verifying that the Token Bucket filter permits bursts up to exact bucket capacity, rejects the immediate next request once tokens reach zero, replenishes tokens accurately after elapsed time windows, and computes exponential retry intervals without integer overflow.</li>
+  <li><strong>Academic Role Boundaries:</strong> Confirming that teachers cannot submit marks exceeding maximum exam thresholds or modify grades belonging to unassigned subjects.</li>
+</ul>
+<h4>2. Automated API Contract and Integration Testing (Postman &amp; REST Assured)</h4>
+<p>Beyond isolated Java classes, full-stack systems must be verified across real HTTP network boundaries—validating JSON serialization, Spring Security filter chains, JWT signature verification, and relational database constraints.</p>
+<ul>
+  <li><strong>Automated Postman Collections:</strong> Every GitHub repository includes an exported, environment-parameterized Postman Collection containing automated test scripts that assert HTTP status codes (200 OK, 201 Created, 202 Accepted, 400 Bad Request, 401 Unauthorized, 403 Forbidden, and 429 Too Many Requests), validate JSON response schemas, and chain authentication tokens across sequential workflows.</li>
+  <li><strong>Java API Automation (REST Assured):</strong> Leveraging Java’s fluent REST Assured library allows writing programmatic end-to-end API tests directly in Java—demonstrating the exact skill set sought by SDET interviewers who evaluate whether a candidate can automate REST API regression suites without relying on manual clicking.</li>
+</ul>
+<h4>3. Event-Stream and Fault-Injection Verification</h4>
+<p>Because distributed systems fail in subtle ways under network latency or broker downtime, targeted fault-injection scenarios verify system resilience:</p>
+<ul>
+  <li><strong>Kafka Dead-Letter Routing Verification:</strong> Simulating a down client webhook endpoint (503 Service Unavailable) and verifying that the Kafka retry consumer attempts delivery across scheduled backoff intervals before cleanly routing the unacknowledged payload to the Dead-Letter Topic (DEAD_LETTER) without blocking healthy client partitions.</li>
+  <li><strong>Cache Consistency Verification:</strong> Updating a product’s safety threshold in MySQL and asserting that subsequent API reads reflect the updated value rather than stale Redis cache data.</li>
+</ul>
+
+</section>
+
+<section id="section-7" data-part="part-5" class="pt-12 border-t border-slate-200 dark:border-slate-800/80">
+  <div class="font-mono text-xs text-sky-600 dark:text-sky-400 mb-1">Part 5 · Quality Assurance &amp; Career Matrix</div>
+  <h2>7. The Unified Four-Role Career Matrix: Navigating Product Giants, Cloud Consultancies, and Enterprise Leaders</h2>
+  <p>A defining strength of this unified architecture—combining Pure Java + DSA, Spring Boot Full-Stack, Apache Kafka, NPTEL Cloud Computing + Docker + CI/CD + Redis + Observability, and Automated Testing—is that it avoids narrow specialization while maintaining deep technical mastery. Because modern software engineering roles share roughly eighty percent of the same underlying technical foundation, a single, coherent resume positions the candidate competitively across four distinct campus recruitment tracks.</p>
+<h3>7.1 Detailed Breakdown of the Four Target Engineering Roles</h3>
+<h4>Track 1: Java Full-Stack and Backend Software Engineer</h4>
+<ul>
+  <li><strong>Core Alignment (95% Direct Match):</strong> Java SE/EE, Object-Oriented Design, Pattern-Based DSA, Spring Boot REST APIs, Relational Data Modeling (MySQL/PostgreSQL), Stateless JWT Security, and React/HTML5/CSS3/JavaScript interfaces.</li>
+  <li><strong>Primary Value Proposition:</strong> Ability to own features end-to-end—from designing normalized, indexed database schemas and transactional Java business services to building responsive frontend dashboards and deploying containerized services.</li>
+  <li><strong>Target Employer Fit:</strong> Primary hiring track across Amazon (SDE-1), Zoho (Member Technical Staff), Presidio, Light &amp; Wonder, Squareshift, Fleet Studio, Delium Technologies, TCS, Infosys, Cognizant, Wipro, and HCLTech.</li>
+</ul>
+<h4>Track 2: Cloud-Native, DevOps, and Site Reliability Engineer (SRE)</h4>
+<ul>
+  <li><strong>Core Alignment (85% Direct Match):</strong> Three-month NPTEL Cloud Computing certification, Linux command-line proficiency, multi-stage Docker packaging, Docker Compose service orchestration, GitHub Actions CI/CD pipelines, Redis distributed caching, and Actuator/Prometheus/Grafana telemetry monitoring.</li>
+  <li><strong>Primary Value Proposition:</strong> Unlike freshers who treat cloud deployment as a mysterious black box, the candidate understands stateless horizontal scaling, container networking, automated build verification, and real-time latency/memory observability.</li>
+  <li><strong>Target Employer Fit:</strong> Directly aligns with specialized cloud practices and infrastructure engineering teams at Amazon (AWS Cloud Support / Infrastructure), Presidio (AWS Premier Partner), Cognizant (Cloud Practice), Infosys (Cobalt), Wipro (FullStride Cloud), and HCLTech.</li>
+</ul>
+<h4>Track 3: Software Development Engineer in Test (SDET / Automation QA)</h4>
+<ul>
+  <li><strong>Core Alignment (80% Direct Match):</strong> Core Java mastery, algorithmic problem solving, HTTP protocol semantics, SQL data verification, JUnit 5 + Mockito unit suites, Postman automated contract testing, and Java REST Assured / Selenium fundamentals.</li>
+  <li><strong>Primary Value Proposition:</strong> Modern SDET roles require strong software developers who write Java automation frameworks rather than manual testers. Demonstrating automated unit and API test suites inside every full-stack repository immediately qualifies the candidate for SDET tracks—often offering comparable compensation packages and lower applicant competition during campus drives.</li>
+  <li><strong>Target Employer Fit:</strong> High-volume fresher hiring track at Amazon, Zoho, Light &amp; Wonder, Cognizant, Infosys, TCS, and Wipro.</li>
+</ul>
+<h4>Track 4: Enterprise Application and ERP Systems Developer</h4>
+<ul>
+  <li><strong>Core Alignment (80% Direct Match):</strong> Relational database design (composite indexing, multi-table joins, ACID transactions), role-based access governance, scheduled batch reporting, and complex domain workflow automation (exemplified by the Smart Cold-Chain &amp; FEFO Inventory Tracker).</li>
+  <li><strong>Primary Value Proposition:</strong> Enterprise consulting firms build large-scale supply-chain, manufacturing, and financial workflow systems where data accuracy, audit trails, and transactional integrity are paramount.</li>
+  <li><strong>Target Employer Fit:</strong> Strong alignment with Kaar Technologies (SAP/ERP &amp; Digital Transformation), Delium Technologies, TCS, Wipro, Infosys, and HCLTech.</li>
+</ul>
+<h3>7.2 Tailoring Interview Execution Across Company Tiers</h3>
+<p>While the underlying technical stack remains unified, successful placement execution requires calibrating interview emphasis to match the hiring philosophy of each company tier:</p>
+
+  
+<div class="table-wrap">
+  <table>
+    <thead>
+      <tr>
+        <th>Company Tier &amp; Representatives</th>
+        <th>Primary Elimination Filter</th>
+        <th>Core Technical Interview Focus</th>
+        <th>Strategic Resume &amp; Project Emphasis</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Tier 1A: Global Big Tech</strong> (Amazon)</td>
+        <td>Online Assessment: 2 Medium/Hard DSA problems (Trees, Graphs, Heaps, Sliding Window) + Work-Style Simulation</td>
+        <td>Algorithmic time/space complexity optimization, concurrency awareness, basic Object-Oriented Design, and Amazon Leadership Principles (STAR stories)</td>
+        <td>Emphasize API Rate-Limiter &amp; Webhook Gateway (Token Bucket throttling, Kafka decoupling, Redis caching) + STAR stories on debugging and ownership.</td>
+      </tr>
+      <tr>
+        <td><strong>Tier 1B: Product Engineering &amp; Cloud Specialists</strong> (Zoho, Presidio, Light &amp; Wonder, Squareshift)</td>
+        <td>Round 1 Aptitude + Java Output Tracing &rarr; Round 2 Hands-On DSA Coding (in-place arrays/strings, Two Pointers, HashMaps)</td>
+        <td>Low-Level Object-Oriented Design (Round 3 console architecture in pure Java), clean modular classes, edge-case handling, and cloud/API architecture</td>
+        <td>Emphasize pure Java mastery without heavy reliance on shortcuts, Cold-Chain FEFO batch allocation logic, and NPTEL Cloud + Docker deployment.</td>
+      </tr>
+      <tr>
+        <td><strong>Tier 2: Global IT Services &amp; ERP Consultancies</strong> (TCS, Infosys, Cognizant, Wipro, HCLTech, Kaar Technologies)</td>
+        <td>Online Quantitative Aptitude + Logical Reasoning + Verbal Ability + 1–2 Easy/Medium Coding Problems</td>
+        <td>Core Java OOPs, Collections internals (HashMap), relational SQL queries (Joins, Group By, Normalization), and genuine end-to-end project ownership</td>
+        <td>Emphasize School Mark Entry Portal + Cold-Chain Tracker, NPTEL Cloud Computing certification, and willingness to contribute across Full-Stack, Cloud, or QA tracks.</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+  <h3>7.3 The Resume Positioning Rule: Unified Identity Without Dilution</h3>
+<p>To present this multi-role versatility cleanly without appearing unfocused, the resume avoids fragmented buzzword lists and instead anchors around a cohesive professional headline:</p>
+<div class="callout"><div class="callout-label">Recommended Resume Headline</div><p><strong>Java Full-Stack Developer | Cloud-Native &amp; Event-Driven Systems (Spring Boot, Kafka, Docker) | NPTEL Cloud Computing</strong></p></div>
+<p>Every bullet point under the three projects reinforces this exact narrative—pairing concrete engineering actions with measurable architectural outcomes (such as reducing database read latency via Redis caching, eliminating double-booking race conditions via transactional row locking, or achieving non-blocking webhook retries via Apache Kafka).</p>
+
+</section>
+
+<!-- PART 6: SECTIONS 8, 9 & REFERENCES -->
+<section id="part-6" data-part="part-6" class="pt-12 border-t border-slate-200 dark:border-slate-800/80">
+  <div class="font-mono text-xs text-sky-600 dark:text-sky-400 mb-1">Part 6 · Global Readiness &amp; Execution</div>
+  <h2>8. The Global Readiness Advantage: German Language Acquisition for European and DACH Market Alignment</h2>
+  <p>While deep technical mastery in Java Full-Stack development, Apache Kafka event streaming, and Cloud-Native DevOps secures initial campus placement offers, strategic career differentiation requires anticipating where global enterprise demand is expanding over the next decade. Alongside core software engineering preparation, integrating structured German language acquisition creates an extraordinarily rare, high-leverage competitive moat that separates a candidate from tens of thousands of peers possessing purely domestic technical profiles.</p>
+<h3>8.1 Macroeconomic and Corporate Alignment With the DACH Region</h3>
+<p>Germany, Austria, and Switzerland—collectively referred to as the DACH region—represent continental Europe’s largest industrial, automotive, financial, pharmaceutical, and enterprise software powerhouse. Crucially, major employers across both Indian product engineering firms and global IT consulting leaders have been aggressively expanding their European operations, data centers, and client delivery hubs:</p>
+<ol>
+  <li><strong>Indian Product Engineering Expansion Across Europe:</strong> Leading Indian-origin global software companies—most notably Zoho—have made substantial strategic investments in European cloud data centers, GDPR-compliant enterprise infrastructure, and regional commercial teams across Germany and continental Europe. Engineers who combine deep backend product expertise with functional German language literacy hold a natural advantage when collaborating with European product teams, supporting enterprise deployments, or transitioning into international roles.</li>
+  <li><strong>Enterprise Consulting, ERP, and Industrial Digital Transformation:</strong> Global IT services and specialized ERP consultancies—including Kaar Technologies, Cognizant, Infosys, TCS, Wipro, and HCLTech—manage massive cloud migration, supply-chain modernization, and enterprise software programs for major German automotive, manufacturing, logistics, and life-sciences corporations. In these engagements, English frequently serves as the internal coding language, while German remains the primary medium for client workshops, regulatory compliance documentation, and stakeholder alignment.</li>
+  <li><strong>The Talent Scarcity Multiplier:</strong> Across undergraduate engineering campuses, thousands of students graduate each year with foundational coding skills, and a separate cohort pursues foreign languages without technical depth. However, the intersection of Java Full-Stack + Apache Kafka + Cloud Engineering paired with CEFR A2/B1 German proficiency is exceptionally scarce. Even at an early career stage, listing verified German language progress signals intellectual discipline, cross-cultural adaptability, and long-term global readiness.</li>
+</ol>
+<h3>8.2 Phased CEFR Language Progression Without Technical Disruption</h3>
+<p>To ensure language acquisition reinforces rather than competes with algorithmic practice and software development ahead of 5th and 6th semester early placement drives, German study follows a disciplined, low-friction daily cadence aligned with the Common European Framework of Reference for Languages (CEFR):</p>
+<ul>
+  <li><strong>Phase 1 — CEFR A1 (Foundational Structure, 30 Minutes Daily):</strong> Mastering German phonetics, core sentence syntax (verb-second placement in main clauses and verb-final structure in subordinate clauses), nominative and accusative grammatical cases, modal verbs, and clear professional self-introductions.</li>
+  <li><strong>Phase 2 — CEFR A2 (Elementary Workplace and Technical Communication):</strong> Expanding active vocabulary into software engineering workflows, project timelines, system requirements, scheduling discussions, and structured professional email correspondence.</li>
+  <li><strong>Phase 3 — CEFR B1 (Independent Professional Fluency):</strong> Developing conversational confidence to follow technical meetings, comprehend functional specifications, and collaborate effectively across international engineering and client-facing teams—positioning the candidate for European project allocations or international relocation tracks later in their career.</li>
+</ul>
+
+</section>
+
+<section id="section-9" data-part="part-6" class="pt-12 border-t border-slate-200 dark:border-slate-800/80">
+  <div class="font-mono text-xs text-sky-600 dark:text-sky-400 mb-1">Part 6 · Global Readiness &amp; Execution</div>
+  <h2>9. The Master Execution Schedule, Behavioral STAR Architecture, and Concluding Synthesis</h2>
+  <p>An architectural blueprint only generates career outcomes when translated into consistent, verifiable daily habits. Because early Internship plus Full-Time Employment (Intern + FTE) drives arrive during the 5th and 6th semesters, every week leading into the pre-placement window must balance three competing priorities: safeguarding the 8.0–8.5 CGPA academic baseline, sharpening algorithmic and quantitative speed, and shipping production-grade full-stack and cloud-native software.</p>
+<h3>9.1 The Daily Non-Negotiable 3.5-Hour Engineering Cadence</h3>
+<p>Outside regular university lectures and laboratory sessions, daily preparation is structured into a focused, distraction-free 3.5-hour execution block:</p>
+
+  
+<div class="table-wrap">
+  <table>
+    <thead>
+      <tr>
+        <th>Daily Time Allocation</th>
+        <th>Duration</th>
+        <th>Core Domain Focus</th>
+        <th>Concrete Daily Deliverable &amp; Quality Standard</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Block 1: Algorithmic &amp; Quantitative Core</strong></td>
+        <td class="whitespace-nowrap">60 Minutes</td>
+        <td>Pure Java DSA on LeetCode + Quantitative Aptitude &amp; SQL</td>
+        <td>Solve two to three pattern-based problems in Java (Two Pointers, Sliding Window, Hashing, Trees, Graphs, Priority Queues) + fifteen minutes of aptitude or SQL query drills.</td>
+      </tr>
+      <tr>
+        <td><strong>Block 2: Full-Stack, Kafka &amp; Cloud Engineering</strong></td>
+        <td class="whitespace-nowrap">120 Minutes</td>
+        <td>Spring Boot, Relational DBs, Apache Kafka, Redis, Docker, CI/CD &amp; Testing</td>
+        <td>Write clean, layered production code; commit progress daily to GitHub with descriptive commit messages; pair new features with JUnit 5 tests.</td>
+      </tr>
+      <tr>
+        <td><strong>Block 3: Global Readiness &amp; Concept Synthesis</strong></td>
+        <td class="whitespace-nowrap">30 Minutes</td>
+        <td>German Language Study (A1–B1) + Core CS Revision</td>
+        <td>Complete structured German vocabulary/listening drills and review NPTEL Cloud Computing, Operating Systems, and Java concurrency interview notes.</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+  <h3>9.2 Eight-Week Intensive Pre-Placement Execution Roadmap</h3>
+<h4>Weeks 1–2: Foundation Build, DevOps Automation, and Linear DSA Patterns</h4>
+<ul>
+  <li><strong>Engineering Deliverable:</strong> Complete Stage 1 (Role-Based School Student Mark Entry Portal) implementing clean Controller-Service-Repository-DTO layering, BCrypt credential hashing, stateless JWT role authorization, and centralized exception handling.</li>
+  <li><strong>DevOps &amp; Cloud Deliverable:</strong> Package the application via a multi-stage Docker container, configure Docker Compose alongside MySQL, and activate an automated GitHub Actions CI workflow that compiles code and runs tests on every push.</li>
+  <li><strong>Algorithmic Deliverable:</strong> Master arrays, mutable character buffers (StringBuilder), and all three Two-Pointers paradigms (converging opposite-end, same-direction fast/slow, and tortoise-and-hare reference pointers) in pure Java.</li>
+</ul>
+<h4>Weeks 3–5: Enterprise Supply-Chain Platform, Redis Caching, and Observability</h4>
+<ul>
+  <li><strong>Engineering Deliverable:</strong> Build Stage 2 (Smart Cold-Chain &amp; FEFO Inventory Tracker), implementing composite B-Tree database indexing, ACID-transactional FEFO batch allocation, scheduled clearance/restock rules, and the hardware-decoupled thermal telemetry pipeline (supporting both software fault injection and optional low-cost Wi-Fi sensor ingestion).</li>
+  <li><strong>Distributed Systems &amp; Observability Deliverable:</strong> Integrate Apache Kafka for real-time thermal breach alert fan-out, add Redis read-through caching with deterministic TTL invalidation, and wire Spring Boot Actuator, Prometheus, and Grafana into Docker Compose for live latency and JVM health visualization.</li>
+  <li><strong>Algorithmic Deliverable:</strong> Master Sliding Window optimizations, HashMap/HashSet internal mechanics, Monotonic Stacks, Queues, and Linked List pointer problems (including LRU Cache design).</li>
+</ul>
+<h4>Weeks 6–7: Cloud Infrastructure Gateway, Kafka Event Streaming, and Live Deployment</h4>
+<ul>
+  <li><strong>Engineering Deliverable:</strong> Build Stage 3 (Automated API Rate-Limiter &amp; Webhook Delivery Gateway), implementing the thread-safe Token Bucket HTTP filter (HTTP 429 Too Many Requests), HMAC-SHA256 webhook payload signing, and asynchronous Apache Kafka consumer groups with exponential backoff retries and Dead-Letter Topic isolation.</li>
+  <li><strong>Quality &amp; Cloud Deployment Deliverable:</strong> Write comprehensive JUnit 5 + Mockito unit test suites, export automated Postman API collections, and deploy both flagship applications live on zero-cost cloud infrastructure with clean, flowchart-documented GitHub README guides.</li>
+  <li><strong>Algorithmic Deliverable:</strong> Master Binary Trees, Binary Search Trees, Graph traversals (BFS, DFS, Topological Sort), and PriorityQueue heap patterns for Amazon-tier assessments.</li>
+</ul>
+<h4>Week 8: Mock Assessments, Zoho Low-Level Design, and Amazon STAR Behavioral Preparation</h4>
+<ul>
+  <li><strong>Low-Level Object-Oriented Design Drills:</strong> Practice building clean, console-based object-oriented applications in pure Java without external frameworks (such as reservation engines, parking allocation systems, or ledger managers) to prepare specifically for Zoho Round 3 architectural evaluations.</li>
+  <li><strong>Timed Full-Length Screening Mocks:</strong> Execute timed simulations combining Quantitative Aptitude, Java code-output tracing, SQL query writing, and two unseen LeetCode Medium problems.</li>
+  <li><strong>Behavioral STAR Story Portfolio:</strong> Prepare five structured behavioral narratives using the STAR framework (Situation, Task, Action, Result) anchored directly in real technical challenges encountered across the three projects and prior internship—demonstrating ownership, deep root-cause debugging, trade-off analysis, and continuous learning for Amazon Leadership Principles and Technical HR panels.</li>
+</ul>
+<h3>9.3 Behavioral STAR Preparation Framework for Technical HR &amp; Leadership Interviews</h3>
+<p>High-bar product companies—most notably Amazon through its Leadership Principles, as well as Zoho, Presidio, and global consulting panels—evaluate behavioral maturity with the same rigor as coding ability. Every technical story is structured clearly around four concise pillars:</p>
+<ol>
+  <li><strong>Situation:</strong> Establishing the concrete technical context (e.g., preventing double-allocation of expiring medical inventory under concurrent dispatch requests, or isolating slow client webhook endpoints without blocking primary API threads).</li>
+  <li><strong>Task:</strong> Defining the specific engineering requirement, latency target, or data-integrity constraint that had to be satisfied.</li>
+  <li><strong>Action:</strong> Explaining the exact architectural decision implemented in Java, Spring Boot, MySQL, Redis, or Apache Kafka—including alternative approaches considered and why specific trade-offs were chosen.</li>
+  <li><strong>Result:</strong> Quantifying the measurable engineering outcome—eliminating race conditions, reducing database read latency to sub-two milliseconds via Redis, achieving zero lost webhook events through dead-letter replay, or maintaining deterministic cloud deployments via Docker and CI/CD.</li>
+</ol>
+<h3>9.4 Concluding Synthesis: The Compounding Power of Strategic Subtraction</h3>
+<p>Success in early undergraduate campus placements—specifically when targeting 5th and 6th semester Internship plus Full-Time Employment offers across premier product engineering firms, cloud-native specialists, and global IT enterprises—is rarely achieved by attempting to learn everything at once. Rather, it is achieved through strategic subtraction: deliberately setting aside unrelated distractions (such as scattered scripting languages, superficial artificial intelligence buzzwords, or non-technical tracks) in order to forge undeniable, production-grade mastery within one cohesive ecosystem.</p>
+<p>By protecting an 8.0 to 8.5 CGPA eligibility equilibrium, cultivating instinctive fluency in pure Java and pattern-based DSA, shipping three progressively complex full-stack systems, operationalizing NPTEL Cloud Computing theory through Apache Kafka event streaming, Redis in-memory caching, Docker containerization, GitHub Actions CI/CD, Grafana observability, and JUnit/Postman automated testing, and building German language proficiency for European enterprise alignment, every single hour of daily effort compounds in the exact same direction.</p>
+<p>The architecture is unified, zero-cost, and battle-tested. From this point forward, disciplined daily execution transforms this blueprint from a strategic plan into verifiable engineering capability and career-defining placement offers.</p>
+
+</section>
+
+<section id="references" data-part="part-6" class="pt-12 border-t border-slate-200 dark:border-slate-800/80">
+  <div class="font-mono text-xs text-slate-500 dark:text-slate-400 mb-1">Appendix</div>
+  <h2>References &amp; Foundational Standards</h2>
+  <ol>
+  <li><strong>Oracle Java SE Platform Specification &amp; Concurrency Architecture:</strong> Core Collections Framework, Memory Model Semantics, and java.util.concurrent Thread-Safe Primitives.</li>
+  <li><strong>Spring Framework &amp; Spring Boot Reference Architecture:</strong> Layered MVC Design, Spring Security Filter Chains, Declarative ACID Transaction Management, Task Scheduling, and Cache Abstractions.</li>
+  <li><strong>Apache Kafka Distributed Streaming Documentation:</strong> Partitioned Commit Logs, Consumer Group Rebalancing, Offset Commit Semantics, and Dead-Letter Queue Patterns.</li>
+  <li><strong>NPTEL (National Programme on Technology Enhanced Learning — IIT Kharagpur &amp; IIT Madras):</strong> Cloud Computing Curriculum on Hardware Virtualization, Containerization, Cloud Service Models, Horizontal Load Balancing, Fault Tolerance, and SLA Governance.</li>
+  <li><strong>IETF HTTP Protocol Standards (RFC 6585 &amp; RFC 7231):</strong> Standardized Semantics for HTTP 202 Accepted, HTTP 429 Too Many Requests, Retry-After Directives, and Idempotent REST Interfaces.</li>
+  <li><strong>Cloud Native Computing Foundation (CNCF) Observability Standards:</strong> Metrics Exposition via Micrometer/Actuator, Time-Series Scraping with Prometheus, and Operational Visualization in Grafana.</li>
+  <li><strong>Common European Framework of Reference for Languages (CEFR):</strong> Structured Competency Benchmarks (Levels A1, A2, and B1) for Professional German Language Acquisition.</li>
+</ol>
+
+</section>
+
+          </article>
+
+          <!-- Quiet Editorial Footer -->
+          <footer class="mt-20 pt-8 border-t border-slate-200 dark:border-slate-800/80 max-w-[78ch] flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 text-xs text-slate-500 dark:text-slate-400">
+            <div>
+              <span>Engineering Monograph Reader</span>
+              <span aria-hidden="true" class="mx-2 text-slate-300 dark:text-slate-700">·</span>
+              <span>Single-file edition for GitHub Pages</span>
+            </div>
+            <div class="flex items-center gap-5">
+              <a
+                href="https://www.linkedin.com/in/haris-s-514553430/overlay/1796004349460/single-media-viewer/?profileId=ACoAAG0A6CAB75DOxm58LQAVdIQ76DNJ-Ew371k&amp;lipi=urn%3Ali%3Apage%3Ad_flagship3_profile_view_base%3BQDKNu7lZQq2Srjo84lcSaw%3D%3D"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="hover:text-sky-600 dark:hover:text-sky-400 transition-colors"
+              >
+                Resume
+              </a>
+              <a
+                href="https://harisstack-dev.github.io/HARIS-Portfolio/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="hover:text-sky-600 dark:hover:text-sky-400 transition-colors"
+              >
+                HARIS Portfolio
+              </a>
+              <button
+                id="footer-back-to-top"
+                type="button"
+                class="hover:text-sky-600 dark:hover:text-sky-400 transition-colors"
+              >
+                Back to top
+              </button>
+            </div>
+          </footer>
+        </main>
+      </div>
+    </div>
+
+    <!-- Floating Back to Top Button -->
+    <button
+      id="back-to-top"
+      type="button"
+      aria-label="Back to top"
+      class="fixed bottom-6 right-6 z-40 w-10 h-10 rounded-full border border-slate-200 dark:border-slate-700 bg-white/95 dark:bg-[#111827]/95 text-slate-700 dark:text-slate-200 shadow-lg backdrop-blur-sm flex items-center justify-center opacity-0 translate-y-3 pointer-events-none transition-all duration-200 hover:border-sky-500 dark:hover:border-sky-400 hover:text-sky-600 dark:hover:text-sky-400"
+    >
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="18 15 12 9 6 15"></polyline>
+      </svg>
+    </button>
+
+    <!-- =================================================================
+         VANILLA JAVASCRIPT READER ENGINE (Zero dependencies)
+         ================================================================= -->
+    <script>
+      (function () {
+        'use strict';
+
+        var article = document.getElementById('monograph-content');
+        if (!article) return;
+
+        var progressBar = document.getElementById('reading-progress');
+        var percentLabel = document.getElementById('reading-percent-label');
+        var backToTopBtn = document.getElementById('back-to-top');
+        var footerBackToTop = document.getElementById('footer-back-to-top');
+        var themeToggle = document.getElementById('theme-toggle');
+        var themeToggleLabel = document.getElementById('theme-toggle-label');
+        var metaThemeColor = document.querySelector('meta[name="theme-color"]');
+        var copyLinkBtn = document.getElementById('copy-link-btn');
+        var copyLinkLabel = document.getElementById('copy-link-label');
+        var readingTimeBadge = document.getElementById('reading-time-badge');
+        var sidebarStats = document.getElementById('sidebar-stats');
+        var tocDesktop = document.getElementById('toc-nav-desktop');
+        var tocMobile = document.getElementById('toc-nav-mobile');
+        var mobileDrawer = document.getElementById('mobile-drawer');
+        var mobileOpenBtn = document.getElementById('mobile-toc-open');
+        var mobileCloseBtn = document.getElementById('mobile-toc-close');
+        var mobileBackdrop = document.getElementById('mobile-drawer-backdrop');
+        var searchInputs = document.querySelectorAll('.toc-search-input');
+        var clearButtons = document.querySelectorAll('[data-clear-search]');
+        var searchMetaEls = document.querySelectorAll('.search-meta');
+        var searchCountEls = document.querySelectorAll('.search-count');
+        var fontButtons = document.querySelectorAll('[data-font-btn]');
+        var jumpPills = document.querySelectorAll('[data-jump-target]');
+
+        var tocEntries = [];
+        var activeHeadingId = null;
+        var searchMatches = [];
+        var currentMatchIdx = -1;
+        var searchTimer = null;
+
+        /* -------------------------------------------------------------
+           1. Utility: Safe clipboard copy with iframe/legacy fallback
+           ------------------------------------------------------------- */
+        function copyText(text) {
+          if (navigator.clipboard && window.isSecureContext) {
+            return navigator.clipboard.writeText(text).catch(function () {
+              return fallbackCopy(text);
+            });
+          }
+          return fallbackCopy(text);
+        }
+
+        function fallbackCopy(text) {
+          return new Promise(function (resolve) {
+            var ta = document.createElement('textarea');
+            ta.value = text;
+            ta.setAttribute('readonly', '');
+            ta.style.position = 'fixed';
+            ta.style.left = '-9999px';
+            document.body.appendChild(ta);
+            ta.select();
+            try {
+              document.execCommand('copy');
+            } catch (e) {
+              /* no-op */
+            }
+            document.body.removeChild(ta);
+            resolve();
+          });
+        }
+
+        function slugify(str) {
+          return str
+            .toLowerCase()
+            .replace(/[^a-z0-9\s-]/g, '')
+            .trim()
+            .replace(/\s+/g, '-')
+            .replace(/-+/g, '-')
+            .slice(0, 64) || 'section';
+        }
+
+        /* -------------------------------------------------------------
+           2. Auto-Calculated Word Count & Estimated Reading Time
+           ------------------------------------------------------------- */
+        function updateReadingStats() {
+          var clone = article.cloneNode(true);
+          var nonProse = clone.querySelectorAll('svg, button, figcaption');
+          for (var i = 0; i < nonProse.length; i++) {
+            nonProse[i].remove();
+          }
+          var text = (clone.textContent || '').replace(/\s+/g, ' ').trim();
+          var words = text ? text.split(' ').length : 0;
+          var wpm = 235;
+          var minutes = Math.max(1, Math.round(words / wpm));
+          var formattedWords = words.toLocaleString('en-US');
+
+          if (readingTimeBadge) {
+            readingTimeBadge.textContent = '~' + minutes + ' min read · ' + formattedWords + ' words';
+          }
+          if (sidebarStats) {
+            sidebarStats.textContent = formattedWords + ' words · ~' + minutes + ' min read';
+          }
+        }
+
+        /* -------------------------------------------------------------
+           3. Dark / Light Theme Toggle
+           ------------------------------------------------------------- */
+        function syncThemeUI() {
+          var isDark = document.documentElement.classList.contains('dark');
+          themeToggle.setAttribute('aria-pressed', String(isDark));
+          themeToggle.setAttribute('aria-label', isDark ? 'Switch to light mode' : 'Switch to dark mode');
+          if (themeToggleLabel) {
+            themeToggleLabel.textContent = isDark ? 'Light' : 'Dark';
+          }
+          if (metaThemeColor) {
+            metaThemeColor.setAttribute('content', isDark ? '#0B0F19' : '#FFFFFF');
+          }
+        }
+
+        themeToggle.addEventListener('click', function () {
+          var nextDark = !document.documentElement.classList.contains('dark');
+          document.documentElement.classList.toggle('dark', nextDark);
+          try {
+            localStorage.setItem('monograph-theme', nextDark ? 'dark' : 'light');
+          } catch (e) {}
+          syncThemeUI();
+        });
+        syncThemeUI();
+
+        /* -------------------------------------------------------------
+           4. Font-Size Adjuster Controls (A-, A, A+)
+           ------------------------------------------------------------- */
+        function setFontSize(sizeKey) {
+          document.documentElement.setAttribute('data-font-size', sizeKey);
+          try {
+            localStorage.setItem('monograph-font-size', sizeKey);
+          } catch (e) {}
+          fontButtons.forEach(function (btn) {
+            var active = btn.getAttribute('data-font-btn') === sizeKey;
+            btn.setAttribute('aria-pressed', String(active));
+            btn.classList.toggle('is-active', active);
+          });
+        }
+
+        fontButtons.forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            setFontSize(btn.getAttribute('data-font-btn'));
+          });
+        });
+
+        var initialSize = document.documentElement.getAttribute('data-font-size') || 'md';
+        setFontSize(initialSize);
+
+        /* -------------------------------------------------------------
+           5. Parse Headings & Build Nested Table of Contents
+           ------------------------------------------------------------- */
+        function buildTOC() {
+          var headings = article.querySelectorAll('h2, h3');
+          var usedIds = new Set();
+          tocEntries = [];
+
+          // Pre-register existing section IDs so heading IDs stay collision-free
+          article.querySelectorAll('section[id]').forEach(function (sec) {
+            usedIds.add(sec.id);
+          });
+
+          var currentGroupId = null;
+
+          headings.forEach(function (h) {
+            var rawText = (h.textContent || '').replace(/#$/, '').trim();
+            if (!rawText) return;
+
+            var level = h.tagName === 'H2' ? 2 : 3;
+            var id = h.id;
+            if (!id) {
+              var base = slugify(rawText);
+              var candidate = base;
+              var n = 2;
+              while (usedIds.has(candidate)) {
+                candidate = base + '-' + n;
+                n++;
+              }
+              id = candidate;
+              h.id = id;
+            }
+            usedIds.add(id);
+
+            if (level === 2) currentGroupId = id;
+
+            // Append subtle copy-anchor button next to heading
+            if (!h.querySelector('.heading-anchor-btn')) {
+              var anchorBtn = document.createElement('button');
+              anchorBtn.type = 'button';
+              anchorBtn.className = 'heading-anchor-btn';
+              anchorBtn.setAttribute('aria-label', 'Copy link to ' + rawText);
+              anchorBtn.textContent = '#';
+              anchorBtn.addEventListener('click', function (ev) {
+                ev.stopPropagation();
+                var url = window.location.origin + window.location.pathname + '#' + id;
+                copyText(url).then(function () {
+                  anchorBtn.textContent = '✓';
+                  setTimeout(function () {
+                    anchorBtn.textContent = '#';
+                  }, 1400);
+                });
+              });
+              h.appendChild(document.createTextNode(' '));
+              h.appendChild(anchorBtn);
+            }
+
+            var parentSection = h.closest('section[data-part]');
+            tocEntries.push({
+              id: id,
+              text: rawText,
+              level: level,
+              groupId: currentGroupId,
+              part: parentSection ? parentSection.getAttribute('data-part') : null,
+              element: h,
+              sectionText: parentSection ? (parentSection.textContent || '').toLowerCase() : rawText.toLowerCase(),
+            });
+          });
+
+          renderTOCInto(tocDesktop, false);
+          renderTOCInto(tocMobile, true);
+        }
+
+        function renderTOCInto(container, isMobile) {
+          if (!container) return;
+          container.innerHTML = '';
+
+          tocEntries.forEach(function (entry) {
+            var a = document.createElement('a');
+            a.href = '#' + entry.id;
+            a.textContent = entry.text;
+            a.setAttribute('data-toc-id', entry.id);
+            a.setAttribute('data-toc-level', String(entry.level));
+            if (entry.groupId) a.setAttribute('data-toc-group', entry.groupId);
+
+            if (entry.level === 2) {
+              a.className =
+                'toc-link block py-1.5 px-2.5 rounded-md text-[13px] font-medium leading-snug text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800/70 hover:text-slate-900 dark:hover:text-white transition-colors';
+            } else {
+              a.className =
+                'toc-link block py-1 pl-6 pr-2.5 rounded-md text-xs leading-snug text-slate-500 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800/60 hover:text-slate-900 dark:hover:text-slate-200 transition-colors';
+            }
+
+            a.addEventListener('click', function (ev) {
+              ev.preventDefault();
+              scrollToId(entry.id);
+              if (isMobile) closeMobileDrawer();
+            });
+
+            container.appendChild(a);
+          });
+        }
+
+        function scrollToId(id) {
+          var target = document.getElementById(id);
+          if (!target) return;
+          var headerOffset = 78;
+          var top = target.getBoundingClientRect().top + window.scrollY - headerOffset;
+          window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
+          try {
+            history.replaceState(null, '', '#' + id);
+          } catch (e) {}
+        }
+
+        /* -------------------------------------------------------------
+           6. Scroll Spy (IntersectionObserver) & Part Pill Sync
+           ------------------------------------------------------------- */
+        function setActiveTOC(id) {
+          if (!id || id === activeHeadingId) return;
+          activeHeadingId = id;
+
+          var allLinks = document.querySelectorAll('.toc-link');
+          allLinks.forEach(function (link) {
+            var isMatch = link.getAttribute('data-toc-id') === id;
+            link.classList.toggle('is-active', isMatch);
+
+            if (isMatch && link.closest('#toc-nav-desktop')) {
+              var navRect = tocDesktop.getBoundingClientRect();
+              var linkRect = link.getBoundingClientRect();
+              if (linkRect.top < navRect.top + 24 || linkRect.bottom > navRect.bottom - 24) {
+                link.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+              }
+            }
+          });
+
+          // Sync Part jump pills
+          var entry = tocEntries.find(function (e) { return e.id === id; });
+          var activePart = entry ? entry.part : null;
+          if (activePart) {
+            jumpPills.forEach(function (pill) {
+              var match = pill.getAttribute('data-jump-target') === activePart;
+              pill.classList.toggle('is-active', match);
+            });
+          }
+        }
+
+        function initScrollSpy() {
+          if (!('IntersectionObserver' in window)) return;
+          var visibleMap = new Map();
+
+          var observer = new IntersectionObserver(
+            function (entries) {
+              entries.forEach(function (entry) {
+                visibleMap.set(entry.target.id, entry.isIntersecting);
+              });
+
+              var firstVisible = null;
+              for (var i = 0; i < tocEntries.length; i++) {
+                if (visibleMap.get(tocEntries[i].id)) {
+                  firstVisible = tocEntries[i].id;
+                  break;
+                }
+              }
+
+              if (firstVisible) {
+                setActiveTOC(firstVisible);
+              } else {
+                // Fallback: closest heading above the viewport reading line
+                var readingLine = window.scrollY + 140;
+                var candidate = tocEntries[0] ? tocEntries[0].id : null;
+                for (var j = 0; j < tocEntries.length; j++) {
+                  var top = tocEntries[j].element.getBoundingClientRect().top + window.scrollY;
+                  if (top <= readingLine) {
+                    candidate = tocEntries[j].id;
+                  } else {
+                    break;
+                  }
+                }
+                if (candidate) setActiveTOC(candidate);
+              }
+            },
+            {
+              rootMargin: '-68px 0px -65% 0px',
+              threshold: [0, 1],
+            }
+          );
+
+          tocEntries.forEach(function (entry) {
+            observer.observe(entry.element);
+          });
+        }
+
+        /* -------------------------------------------------------------
+           7. Reading Progress Bar & Back to Top Visibility
+           ------------------------------------------------------------- */
+        var ticking = false;
+        function updateScrollProgress() {
+          var docHeight = document.documentElement.scrollHeight - window.innerHeight;
+          var ratio = docHeight > 0 ? Math.min(1, Math.max(0, window.scrollY / docHeight)) : 0;
+          progressBar.style.transform = 'scaleX(' + ratio.toFixed(4) + ')';
+          if (percentLabel) {
+            percentLabel.textContent = Math.round(ratio * 100) + '%';
+          }
+
+          var showTop = window.scrollY > 380;
+          backToTopBtn.classList.toggle('opacity-0', !showTop);
+          backToTopBtn.classList.toggle('translate-y-3', !showTop);
+          backToTopBtn.classList.toggle('pointer-events-none', !showTop);
+          backToTopBtn.classList.toggle('opacity-100', showTop);
+          backToTopBtn.classList.toggle('translate-y-0', showTop);
+
+          ticking = false;
+        }
+
+        window.addEventListener(
+          'scroll',
+          function () {
+            if (!ticking) {
+              ticking = true;
+              window.requestAnimationFrame(updateScrollProgress);
+            }
+          },
+          { passive: true }
+        );
+
+        function scrollToTop() {
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+        backToTopBtn.addEventListener('click', scrollToTop);
+        if (footerBackToTop) footerBackToTop.addEventListener('click', scrollToTop);
+
+        /* -------------------------------------------------------------
+           8. Live Search / Filter & Safe Keyword Highlighting
+           ------------------------------------------------------------- */
+        function clearHighlights() {
+          var marks = article.querySelectorAll('mark.search-hit');
+          marks.forEach(function (mark) {
+            var parent = mark.parentNode;
+            if (!parent) return;
+            parent.replaceChild(document.createTextNode(mark.textContent || ''), mark);
+            parent.normalize();
+          });
+          searchMatches = [];
+          currentMatchIdx = -1;
+        }
+
+        function highlightMatches(query) {
+          clearHighlights();
+          if (!query || query.length < 2) return;
+
+          var lowerQ = query.toLowerCase();
+          var maxHighlights = 250; // Keeps 20,500-word DOM instant and responsive
+          var walker = document.createTreeWalker(article, NodeFilter.SHOW_TEXT, {
+            acceptNode: function (node) {
+              if (!node.nodeValue || !node.nodeValue.trim()) return NodeFilter.FILTER_REJECT;
+              var p = node.parentElement;
+              if (!p) return NodeFilter.FILTER_REJECT;
+              if (p.closest('pre, code, svg, button, .heading-anchor-btn')) return NodeFilter.FILTER_REJECT;
+              return node.nodeValue.toLowerCase().indexOf(lowerQ) !== -1
+                ? NodeFilter.FILTER_ACCEPT
+                : NodeFilter.FILTER_REJECT;
+            },
+          });
+
+          var textNodes = [];
+          var node;
+          while ((node = walker.nextNode())) {
+            textNodes.push(node);
+          }
+
+          for (var i = 0; i < textNodes.length && searchMatches.length < maxHighlights; i++) {
+            var tn = textNodes[i];
+            var val = tn.nodeValue;
+            var lowerVal = val.toLowerCase();
+            var idx = lowerVal.indexOf(lowerQ);
+            if (idx === -1) continue;
+
+            var frag = document.createDocumentFragment();
+            var lastIdx = 0;
+            while (idx !== -1 && searchMatches.length < maxHighlights) {
+              if (idx > lastIdx) {
+                frag.appendChild(document.createTextNode(val.slice(lastIdx, idx)));
+              }
+              var mark = document.createElement('mark');
+              mark.className = 'search-hit';
+              mark.textContent = val.slice(idx, idx + query.length);
+              frag.appendChild(mark);
+              searchMatches.push(mark);
+              lastIdx = idx + query.length;
+              idx = lowerVal.indexOf(lowerQ, lastIdx);
+            }
+            if (lastIdx < val.length) {
+              frag.appendChild(document.createTextNode(val.slice(lastIdx)));
+            }
+            if (tn.parentNode) {
+              tn.parentNode.replaceChild(frag, tn);
+            }
+          }
+        }
+
+        function focusMatch(index) {
+          if (!searchMatches.length) return;
+          if (currentMatchIdx >= 0 && searchMatches[currentMatchIdx]) {
+            searchMatches[currentMatchIdx].classList.remove('is-current');
+          }
+          currentMatchIdx = (index + searchMatches.length) % searchMatches.length;
+          var target = searchMatches[currentMatchIdx];
+          target.classList.add('is-current');
+          var top = target.getBoundingClientRect().top + window.scrollY - 120;
+          window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
+          updateSearchMeta(currentMatchIdx + 1, searchMatches.length);
+        }
+
+        function updateSearchMeta(active, total) {
+          searchCountEls.forEach(function (el) {
+            if (total === 0) {
+              el.textContent = '0 matches';
+            } else if (active > 0) {
+              el.textContent = active + ' / ' + total + ' matches';
+            } else {
+              el.textContent = total + (total === 1 ? ' match' : ' matches');
+            }
+          });
+        }
+
+        function applySearch(rawValue) {
+          var q = rawValue.trim();
+          var qLower = q.toLowerCase();
+
+          // Sync both desktop and mobile inputs
+          searchInputs.forEach(function (inp) {
+            if (inp.value !== rawValue) inp.value = rawValue;
+          });
+
+          clearButtons.forEach(function (btn) {
+            btn.classList.toggle('hidden', q.length === 0);
+            btn.classList.toggle('inline-flex', q.length > 0);
+          });
+
+          // Filter TOC entries
+          var matchingGroups = new Set();
+          var matchedIds = new Set();
+
+          if (!q) {
+            tocEntries.forEach(function (e) {
+              matchedIds.add(e.id);
+            });
+          } else {
+            tocEntries.forEach(function (e) {
+              var headingMatch = e.text.toLowerCase().indexOf(qLower) !== -1;
+              var bodyMatch = e.level === 2 && e.sectionText.indexOf(qLower) !== -1;
+              if (headingMatch || bodyMatch) {
+                matchedIds.add(e.id);
+                if (e.groupId) matchingGroups.add(e.groupId);
+              }
+            });
+            // Keep parent H2 visible if a child H3 matches
+            matchingGroups.forEach(function (gid) {
+              matchedIds.add(gid);
+            });
+          }
+
+          document.querySelectorAll('.toc-link').forEach(function (link) {
+            var id = link.getAttribute('data-toc-id');
+            link.classList.toggle('hidden', !matchedIds.has(id));
+          });
+
+          // Highlight body text matches
+          if (q.length >= 2) {
+            highlightMatches(q);
+            searchMetaEls.forEach(function (el) {
+              el.classList.remove('hidden');
+              el.classList.add('flex');
+            });
+            updateSearchMeta(0, searchMatches.length);
+          } else {
+            clearHighlights();
+            searchMetaEls.forEach(function (el) {
+              el.classList.add('hidden');
+              el.classList.remove('flex');
+            });
+          }
+        }
+
+        searchInputs.forEach(function (input) {
+          input.addEventListener('input', function () {
+            var val = input.value;
+            clearTimeout(searchTimer);
+            searchTimer = setTimeout(function () {
+              applySearch(val);
+            }, 140);
+          });
+
+          input.addEventListener('keydown', function (ev) {
+            if (ev.key === 'Enter' && searchMatches.length) {
+              ev.preventDefault();
+              focusMatch(ev.shiftKey ? currentMatchIdx - 1 : currentMatchIdx + 1);
+            } else if (ev.key === 'Escape') {
+              applySearch('');
+            }
+          });
+        });
+
+        clearButtons.forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            applySearch('');
+          });
+        });
+
+        document.querySelectorAll('[data-search-next]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            focusMatch(currentMatchIdx + 1);
+          });
+        });
+
+        document.querySelectorAll('[data-search-prev]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            focusMatch(currentMatchIdx - 1);
+          });
+        });
+
+        /* -------------------------------------------------------------
+           9. Part Quick-Jump Pills
+           ------------------------------------------------------------- */
+        jumpPills.forEach(function (pill) {
+          pill.addEventListener('click', function () {
+            var targetId = pill.getAttribute('data-jump-target');
+            scrollToId(targetId);
+          });
+        });
+
+        /* -------------------------------------------------------------
+           10. Mobile Slide-Over Drawer
+           ------------------------------------------------------------- */
+        function openMobileDrawer() {
+          mobileDrawer.classList.remove('hidden');
+          mobileOpenBtn.setAttribute('aria-expanded', 'true');
+          document.body.style.overflow = 'hidden';
+        }
+
+        function closeMobileDrawer() {
+          mobileDrawer.classList.add('hidden');
+          mobileOpenBtn.setAttribute('aria-expanded', 'false');
+          document.body.style.overflow = '';
+        }
+
+        mobileOpenBtn.addEventListener('click', openMobileDrawer);
+        mobileCloseBtn.addEventListener('click', closeMobileDrawer);
+        mobileBackdrop.addEventListener('click', closeMobileDrawer);
+        document.addEventListener('keydown', function (ev) {
+          if (ev.key === 'Escape' && !mobileDrawer.classList.contains('hidden')) {
+            closeMobileDrawer();
+          }
+        });
+
+        /* -------------------------------------------------------------
+           11. Copy Link Button & Code Block Copy Buttons
+           ------------------------------------------------------------- */
+        copyLinkBtn.addEventListener('click', function () {
+          copyText(window.location.href).then(function () {
+            copyLinkLabel.textContent = 'Copied';
+            setTimeout(function () {
+              copyLinkLabel.textContent = 'Copy Link';
+            }, 1800);
+          });
+        });
+
+        article.querySelectorAll('.copy-code-btn').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            var block = btn.closest('.code-block');
+            var codeEl = block ? block.querySelector('pre code') : null;
+            if (!codeEl) return;
+            copyText(codeEl.textContent || '').then(function () {
+              btn.textContent = 'Copied';
+              setTimeout(function () {
+                btn.textContent = 'Copy';
+              }, 1600);
+            });
+          });
+        });
+
+        /* -------------------------------------------------------------
+           12. Boot Sequence
+           ------------------------------------------------------------- */
+        buildTOC();
+        updateReadingStats();
+        initScrollSpy();
+        updateScrollProgress();
+
+        if (tocEntries.length > 0 && !window.location.hash) {
+          setActiveTOC(tocEntries[0].id);
+        }
+      })();
+    </script>
+  </body>
+</html>
